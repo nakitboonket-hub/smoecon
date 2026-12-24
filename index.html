@@ -106,9 +106,7 @@
     }
     .login-box h2 { font-size: 1.4rem; margin-bottom: 8px; color: var(--ink); }
     .login-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
-    .otp-input {
-      text-align: center; font-size: 1.5rem; letter-spacing: 0.35em; font-weight: 700;
-    }
+    .otp-input { text-align: center; font-size: 1.5rem; letter-spacing: 0.35em; font-weight: 700; }
     .junk-tip {
       background: var(--petal-soft); border: 1px dashed var(--petal-hot);
       border-radius: 12px; padding: 10px 12px; font-size: 0.78rem;
@@ -252,23 +250,21 @@
       <h2>ยืนยันตัวตนด้วย CMU Mail</h2>
       <p>กรอกอีเมล <strong>@cmu.ac.th</strong> ของคุณ ระบบจะส่งรหัส OTP 6 หลักไปที่ Outlook เพื่อยืนยันตัวตนและใช้รับแจ้งเตือนกำหนดส่งคืน</p>
 
-      <!-- ขั้นตอนกรอกอีเมล -->
       <div id="otpStep1">
         <div class="field">
           <label>อีเมลมหาวิทยาลัยเชียงใหม่ *</label>
-          <input id="inLoginEmail" class="input mono" type="email" placeholder="name_surname@cmu.ac.th" autocomplete="email" />
+          <input id="inLoginEmail" class="input mono" type="email" placeholder="name_surname@cmu.ac.th" autocomplete="email" onkeydown="if(event.key==='Enter') requestOtp();" />
         </div>
         <button id="btnSendOtp" class="btn btn-primary btn-full" onclick="requestOtp()">ส่งรหัส OTP ไปที่ CMU Mail →</button>
       </div>
 
-      <!-- ขั้นตอนกรอกรหัส 6 หลัก -->
       <div id="otpStep2" class="hidden">
         <div style="font-size:0.86rem; margin-bottom:10px;">
           ส่งรหัสไปที่ <strong id="otpTargetEmail" class="mono"></strong> แล้ว
         </div>
         <div class="field">
           <label>กรอกรหัส OTP 6 หลัก *</label>
-          <input id="inLoginOtp" class="input mono otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <input id="inLoginOtp" class="input mono otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" onkeydown="if(event.key==='Enter') verifyOtp();" />
         </div>
         <div class="junk-tip">
           💡 หากไม่พบในกล่องขาเข้าภายใน 1 นาที กรุณาเปิดแอป <strong>Outlook</strong> แล้วเช็กในโฟลเดอร์ <strong>อีเมลขยะ (Junk Email)</strong> ด้วยนะครับ
@@ -320,7 +316,12 @@
             <h3>เลือกพัสดุจากคลัง (<span id="cartBadgeCount">0</span> รายการในตะกร้า)</h3>
             <span class="sec-num mono">STEP 02</span>
           </div>
-          <input id="searchCatalog" class="input" type="text" placeholder="🔍 ค้นหาชื่อพัสดุ หรือหมวดหมู่..." oninput="renderCatalog()" />
+          <div class="form-grid" style="margin-bottom:4px;">
+            <input id="searchCatalog" class="input" type="text" placeholder="🔍 ค้นหาชื่อพัสดุ หรือรหัสพัสดุ..." oninput="resetCatalogLimit(); renderCatalog();" />
+            <select id="categoryFilter" class="input" onchange="resetCatalogLimit(); renderCatalog();">
+              <option value="ALL">📦 ทุกหมวดหมู่พัสดุ</option>
+            </select>
+          </div>
           <div id="catalogGrid" class="catalog-grid"></div>
         </div>
 
@@ -457,6 +458,7 @@
        ========================================================= */
     const GAS_API_URL = 'วาง_WEB_APP_URL_ของ_GOOGLE_APPS_SCRIPT_ที่นี่';
 
+    let catalogLimit = 40;
     let state = {
       sessionToken: localStorage.getItem('smo_session_token') || '',
       pendingEmail: '',
@@ -477,6 +479,14 @@
       if (state.sessionToken) refreshData(true);
     });
 
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     async function callApi(action, extra = {}) {
       if (GAS_API_URL.startsWith('วาง_')) {
         throw new Error('กรุณานำ Web App URL ของ Google Apps Script มาใส่ในตัวแปร GAS_API_URL ในไฟล์ index.html ก่อนครับ');
@@ -492,10 +502,12 @@
     }
 
     async function requestOtp(isResend = false) {
-      const email = (isResend ? state.pendingEmail : document.getElementById('inLoginEmail').value).toLowerCase().trim();
-      if (!/^[a-z0-9._%+-]+@cmu\.ac\.th$/.test(email)) {
-        return showAlert('อีเมลไม่ถูกต้อง', 'กรุณากรอกอีเมลที่ลงท้ายด้วย @cmu.ac.th เท่านั้นครับ');
+      const raw = isResend ? state.pendingEmail : document.getElementById('inLoginEmail').value;
+      const email = String(raw || '').replace(/[\s\u200B-\u200D\uFEFF\u00A0]/g, '').toLowerCase();
+      if (!/^[^\s@]+@cmu\.ac\.th$/.test(email)) {
+        return showAlert('อีเมลไม่ถูกต้อง', `กรุณากรอกอีเมลที่ลงท้ายด้วย @cmu.ac.th เท่านั้นครับ\n(ค่าที่ระบบอ่านได้: "${email || 'ว่างเปล่า'}")`);
       }
+      document.getElementById('inLoginEmail').value = email;
       const btn = document.getElementById('btnSendOtp');
       btn.disabled = true; btn.innerText = 'กำลังส่งรหัส OTP...';
       try {
@@ -520,7 +532,7 @@
     }
 
     async function verifyOtp() {
-      const otp = document.getElementById('inLoginOtp').value.trim();
+      const otp = document.getElementById('inLoginOtp').value.replace(/\s+/g, '');
       if (!/^\d{6}$/.test(otp)) {
         return showAlert('รหัสไม่ครบ', 'กรุณากรอกรหัส OTP ตัวเลข 6 หลักครับ');
       }
@@ -561,6 +573,7 @@
           document.getElementById('inStdId').value = last.stdId || '';
           document.getElementById('inPhone').value = last.phone || '';
         }
+        populateCategoryDropdown();
         renderCatalog();
         renderMyRequests();
         if (state.isAdmin) renderAdminRequests();
@@ -595,38 +608,70 @@
       document.getElementById('facultyFieldWrap').classList.toggle('hidden', isEcon);
     }
 
+    function resetCatalogLimit() { catalogLimit = 40; }
+    function loadMoreCatalog() { catalogLimit += 40; renderCatalog(); }
+
+    function populateCategoryDropdown() {
+      const sel = document.getElementById('categoryFilter');
+      if (!sel) return;
+      const prev = sel.value || 'ALL';
+      const cats = [...new Set(state.catalog.map(it => it.category).filter(Boolean))];
+      sel.innerHTML = `<option value="ALL">📦 ทุกหมวดหมู่ (${state.catalog.length} รายการ)</option>` +
+        cats.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');
+      if (cats.includes(prev)) sel.value = prev;
+    }
+
     function renderCatalog() {
-      const q = (document.getElementById('searchCatalog').value || '').toLowerCase();
-      const filtered = state.catalog.filter(it =>
-        it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.code.toLowerCase().includes(q)
-      );
+      const q = (document.getElementById('searchCatalog').value || '').toLowerCase().trim();
+      const cat = document.getElementById('categoryFilter')?.value || 'ALL';
+      const filtered = state.catalog.filter(it => {
+        const matchCat = cat === 'ALL' || it.category === cat;
+        const matchQ = !q || it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.code.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
       const grid = document.getElementById('catalogGrid');
       if (filtered.length === 0) {
         grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">ไม่พบพัสดุที่ค้นหา</div>';
         return;
       }
-      grid.innerHTML = filtered.map(it => {
+
+      const visible = filtered.slice(0, catalogLimit);
+      let html = visible.map(it => {
         const qty = state.cart[it.code] || 0;
+        const safeCode = encodeURIComponent(it.code);
+        const noteHtml = (it.note && it.note !== '-')
+          ? `<div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">หมายเหตุ: ${escHtml(it.note)}</div>`
+          : '';
         return `
           <div class="item-card ${qty > 0 ? 'in-cart' : ''}">
             <div>
-              <div class="item-cat mono">${it.category} • ${it.code}</div>
-              <div class="item-name">${it.name}</div>
+              <div class="item-cat mono">${escHtml(it.category)} • ${escHtml(it.code)}</div>
+              <div class="item-name">${escHtml(it.name)}</div>
               <span class="stock-pill ${it.available > 0 ? 'stock-ok' : 'stock-zero'}">
                 ${it.available > 0 ? 'ว่าง ' + it.available + ' / ' + it.total : 'ถูกยืมหมดชั่วคราว'}
               </span>
+              ${noteHtml}
             </div>
             <div class="qty-bar">
-              <button class="qty-btn" onclick="changeQty('${it.code}', -1)" ${qty <= 0 ? 'disabled' : ''}>−</button>
+              <button class="qty-btn" onclick="changeQty('${safeCode}', -1)" ${qty <= 0 ? 'disabled' : ''}>−</button>
               <span class="qty-val">${qty}</span>
-              <button class="qty-btn" onclick="changeQty('${it.code}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
+              <button class="qty-btn" onclick="changeQty('${safeCode}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
             </div>
           </div>`;
       }).join('');
+
+      if (filtered.length > visible.length) {
+        html += `<div style="grid-column:1/-1; text-align:center; margin-top:8px;">
+          <button class="btn btn-sm" onclick="loadMoreCatalog()">ดูรายการเพิ่มเติม (แสดง ${visible.length} จาก ${filtered.length} รายการ)</button>
+        </div>`;
+      }
+      grid.innerHTML = html;
       document.getElementById('cartBadgeCount').innerText = Object.values(state.cart).reduce((a, b) => a + b, 0);
     }
 
-    function changeQty(code, delta) {
+    function changeQty(encodedCode, delta) {
+      const code = decodeURIComponent(encodedCode);
       const item = state.catalog.find(x => x.code === code);
       if (!item) return;
       const next = Math.max(0, Math.min(item.available, (state.cart[code] || 0) + delta));
@@ -737,22 +782,22 @@
         <div class="req-card">
           <div class="req-top">
             <div>
-              <strong class="mono">${r.reqId}</strong>
-              <span class="tag-pink" style="margin-left:6px;">${r.borrowerType}</span>
+              <strong class="mono">${escHtml(r.reqId)}</strong>
+              <span class="tag-pink" style="margin-left:6px;">${escHtml(r.borrowerType)}</span>
             </div>
-            <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+            <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
           ${renderMiniStepper(r.status)}
           <div style="font-size:0.88rem; line-height:1.7;">
-            <div><strong>รายการ:</strong> ${r.itemsSummary}</div>
-            <div><strong>วัตถุประสงค์:</strong> ${r.purpose}</div>
+            <div><strong>รายการ:</strong> ${escHtml(r.itemsSummary)}</div>
+            <div><strong>วัตถุประสงค์:</strong> ${escHtml(r.purpose)}</div>
             <div><strong>กำหนดยืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} ถึง ${fmtDT(r.returnDateISO)}</div>
-            ${r.adminNote ? `<div style="color:var(--muted);"><strong>บันทึกจากฝ่ายพัสดุ:</strong> ${r.adminNote}</div>` : ''}
-            ${r.verifiedBy ? `<div style="color:var(--sage-deep);"><strong>ผู้ตรวจรับคืน:</strong> ${r.verifiedBy}</div>` : ''}
+            ${r.adminNote ? `<div style="color:var(--muted);"><strong>บันทึกจากฝ่ายพัสดุ:</strong> ${escHtml(r.adminNote)}</div>` : ''}
+            ${r.verifiedBy ? `<div style="color:var(--sage-deep);"><strong>ผู้ตรวจรับคืน:</strong> ${escHtml(r.verifiedBy)}</div>` : ''}
           </div>
           ${r.status === 'กำลังยืม' ? `
             <div style="margin-top:14px; text-align:right;">
-              <button class="btn btn-pink btn-sm" onclick="openReturnModal('${r.reqId}')">📸 ถ่ายรูปส่งคืนพัสดุ</button>
+              <button class="btn btn-pink btn-sm" onclick="openReturnModal('${escHtml(r.reqId)}')">📸 ถ่ายรูปส่งคืนพัสดุ</button>
             </div>` : ''}
         </div>
       `).join('');
@@ -807,29 +852,29 @@
         <div class="req-card">
           <div class="req-top">
             <div>
-              <strong class="mono">${r.reqId}</strong>
+              <strong class="mono">${escHtml(r.reqId)}</strong>
               <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-pink' : 'tag-yellow'}" style="margin-left:6px;">
-                ${r.borrowerType} (${r.faculty})
+                ${escHtml(r.borrowerType)} (${escHtml(r.faculty)})
               </span>
             </div>
-            <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+            <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
           <div style="font-size:0.86rem; line-height:1.7; margin-bottom:12px;">
-            <div><strong>ผู้ยืม:</strong> ${r.fullName} (${r.stdId}) • โทร ${r.phone} • <span class="mono">${r.email}</span></div>
-            <div><strong>รายการพัสดุ:</strong> ${r.itemsSummary}</div>
-            <div><strong>วัตถุประสงค์:</strong> ${r.purpose}</div>
+            <div><strong>ผู้ยืม:</strong> ${escHtml(r.fullName)} (${escHtml(r.stdId)}) • โทร ${escHtml(r.phone)} • <span class="mono">${escHtml(r.email)}</span></div>
+            <div><strong>รายการพัสดุ:</strong> ${escHtml(r.itemsSummary)}</div>
+            <div><strong>วัตถุประสงค์:</strong> ${escHtml(r.purpose)}</div>
             <div><strong>ช่วงเวลายืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} → ${fmtDT(r.returnDateISO)}</div>
             ${r.reminded24h === 'TRUE' ? `<div style="color:var(--sage-deep); font-size:0.78rem;">✓ ส่งเมลเตือนก่อนคืน 24 ชม. แล้ว</div>` : ''}
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-            <button class="btn btn-sm" onclick="viewPrivateImg('${r.idCardFileId}', '${r.reqId}', 'บัตรนักศึกษา (${r.fullName})')">🪪 ดูบัตร นศ.</button>
-            ${r.returnPhotoId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${r.returnPhotoId}', '${r.reqId}', 'รูปหลักฐานตอนคืน (${r.reqId})')">📸 ดูรูปตอนคืน</button>` : ''}
+            <button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.idCardFileId)}', '${escHtml(r.reqId)}', 'บัตรนักศึกษา (${escHtml(r.fullName)})')">🪪 ดูบัตร นศ.</button>
+            ${r.returnPhotoId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.returnPhotoId)}', '${escHtml(r.reqId)}', 'รูปหลักฐานตอนคืน (${escHtml(r.reqId)})')">📸 ดูรูปตอนคืน</button>` : ''}
             ${r.status === 'รออนุมัติ' ? `
-              <button class="btn btn-primary btn-sm" onclick="adminDecision('${r.reqId}', 'approve')">✓ อนุมัติ</button>
-              <button class="btn btn-sm" style="color:#B42343;" onclick="adminDecision('${r.reqId}', 'reject')">✕ ไม่อนุมัติ</button>
+              <button class="btn btn-primary btn-sm" onclick="adminDecision('${escHtml(r.reqId)}', 'approve')">✓ อนุมัติ</button>
+              <button class="btn btn-sm" style="color:#B42343;" onclick="adminDecision('${escHtml(r.reqId)}', 'reject')">✕ ไม่อนุมัติ</button>
             ` : ''}
             ${(r.status === 'กำลังยืม' || r.status === 'รอตรวจรับคืน') ? `
-              <button class="btn btn-pink btn-sm" onclick="adminDecision('${r.reqId}', 'confirmReturn')">✅ ยืนยันคืนเรียบร้อย</button>
+              <button class="btn btn-pink btn-sm" onclick="adminDecision('${escHtml(r.reqId)}', 'confirmReturn')">✅ ยืนยันคืนเรียบร้อย</button>
             ` : ''}
           </div>
         </div>
