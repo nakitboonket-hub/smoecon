@@ -9,437 +9,481 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #FAF6F0;
-      --paper-card: #FFFFFF;
-      --sage: #8EA483;
-      --sage-soft: #E8F0E4;
-      --sage-deep: #3C5238;
-      --petal: #F3B8CB;
-      --petal-soft: #FDF0F4;
-      --petal-hot: #E05382;
-      --pop-yellow: #FCE762;
-      --ink: #242923;
-      --muted: #6C756A;
-      --border: #DCE2D7;
-      --shadow: 0 12px 32px rgba(60, 82, 56, 0.08);
+      --paper: #FAF6F0; --card: #FFFFFF; --sage: #8EA483; --sage-soft: #E8F0E4; --sage-deep: #3C5238;
+      --petal: #F3B8CB; --petal-soft: #FDF0F4; --petal-hot: #E05382; --pop-yellow: #FCE762;
+      --ink: #242923; --muted: #6C756A; --border: #DCE2D7;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Prompt', sans-serif;
+      font-family: 'Prompt', sans-serif; color: var(--ink); min-height: 100vh; padding-bottom: 110px;
       background-color: var(--paper);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(243, 184, 203, 0.34) 0%, transparent 32%),
+        radial-gradient(circle at 12% 10%, rgba(243, 184, 203, 0.32) 0%, transparent 32%),
         radial-gradient(circle at 88% 18%, rgba(142, 164, 131, 0.28) 0%, transparent 34%),
         radial-gradient(#D9D2C5 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 26px 26px;
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 80px;
     }
-
     .serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
 
-    .masthead { max-width: 1080px; margin: 22px auto 18px; padding: 0 16px; }
-    .masthead-card {
-      background: var(--paper-card);
-      border: 1.5px solid var(--ink);
-      border-radius: 26px;
-      padding: 20px 26px;
-      box-shadow: 6px 6px 0 var(--sage);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100; padding: 10px 16px;
+      background: rgba(250, 246, 240, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--ink);
     }
-    .brand-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .tag-yellow {
-      background: var(--pop-yellow); color: var(--ink); border: 1.5px solid var(--ink);
-      padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-    }
-    .tag-pink {
-      background: var(--petal-soft); color: var(--petal-hot); border: 1.5px solid var(--petal);
-      padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
-    }
-    .brand-title { font-size: 1.95rem; line-height: 1.05; color: var(--sage-deep); }
-    .brand-title span {
-      font-family: 'Prompt', sans-serif; font-style: normal; font-weight: 700;
-      font-size: 1.2rem; color: var(--ink); margin-left: 8px;
-    }
-    .brand-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-mini { display: flex; flex-direction: column; cursor: pointer; }
+    .brand-mini .b-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .brand-mini h1 { font-size: 1.45rem; line-height: 1.05; color: var(--sage-deep); }
+    .brand-mini h1 span { font-family: 'Prompt', sans-serif; font-style: normal; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-left: 4px; }
 
-    .user-chip {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--paper); border: 1.5px solid var(--border);
-      padding: 6px 14px 6px 8px; border-radius: 999px;
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-icon-btn {
+      background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px;
+      padding: 7px 14px; font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 3px 3px 0 var(--petal); transition: 0.18s;
     }
-    .avatar-circle {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--sage-deep); color: #FFF; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      border: 1.5px solid var(--petal);
+    .cart-icon-btn:hover { transform: translateY(-2px); background: var(--petal-soft); }
+    .cart-badge {
+      background: var(--petal-hot); color: #FFF; font-size: 0.72rem; font-weight: 700;
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink);
     }
-    .user-chip .u-name { font-size: 0.84rem; font-weight: 600; line-height: 1.2; }
-    .user-chip .u-mail { font-size: 0.72rem; color: var(--muted); }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-    .binder-rings { display: flex; justify-content: space-evenly; margin: -10px 40px 18px; pointer-events: none; }
-    .ring {
-      width: 12px; height: 28px; border-radius: 999px;
-      background: linear-gradient(90deg, #D5CFC5, #FFFFFF, #AFA89D);
-      border: 1.5px solid #8A8377; box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--card);
+      border: 1.5px solid var(--border); padding: 4px 10px 4px 5px; border-radius: 999px; font-size: 0.8rem;
+    }
+    .avatar-dot {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--sage-deep);
+      color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.78rem;
     }
 
-    .login-box {
-      max-width: 480px; margin: 34px auto;
-      background: var(--paper-card); border: 1.5px solid var(--ink);
-      border-radius: 28px; padding: 34px 26px; text-align: center;
-      box-shadow: 8px 8px 0 var(--petal);
-    }
-    .login-badge {
-      display: inline-block; background: var(--sage-soft); color: var(--sage-deep);
-      border: 1px solid var(--sage); padding: 4px 14px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600; margin-bottom: 14px;
-    }
-    .login-box h2 { font-size: 1.4rem; margin-bottom: 8px; color: var(--ink); }
-    .login-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
-    .otp-input { text-align: center; font-size: 1.5rem; letter-spacing: 0.35em; font-weight: 700; }
-    .junk-tip {
-      background: var(--petal-soft); border: 1px dashed var(--petal-hot);
-      border-radius: 12px; padding: 10px 12px; font-size: 0.78rem;
-      color: var(--ink); margin: 12px 0 16px; line-height: 1.5;
-    }
+    .tag-yellow { background: var(--pop-yellow); color: var(--ink); border: 1.5px solid var(--ink); padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
+    .tag-pink { background: var(--petal-soft); color: var(--petal-hot); border: 1px solid var(--petal); padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+    .tag-sage { background: var(--sage-soft); color: var(--sage-deep); border: 1px solid var(--sage); padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
 
-    .nav-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
-    .tab-btn {
-      background: var(--paper-card); border: 1.5px solid var(--ink); border-radius: 999px;
-      padding: 10px 20px; font-family: 'Prompt', sans-serif; font-size: 0.9rem; font-weight: 600;
-      color: var(--ink); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    .container { max-width: 1080px; margin: 18px auto 0; padding: 0 16px; }
+    .nav-bar { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; }
+    .nav-btn {
+      white-space: nowrap; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px;
+      padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
     }
-    .tab-btn:hover { transform: translateY(-2px); background: var(--petal-soft); }
-    .tab-btn.active { background: var(--sage-deep); color: #FFF; box-shadow: 4px 4px 0 var(--petal); }
-    .tab-btn.admin-tab.active { background: var(--petal-hot); color: #FFF; box-shadow: 4px 4px 0 var(--pop-yellow); }
+    .nav-btn.active { background: var(--sage-deep); color: #FFF; box-shadow: 3px 3px 0 var(--petal); }
+    .nav-btn.admin-btn.active { background: var(--petal-hot); color: #FFF; box-shadow: 3px 3px 0 var(--pop-yellow); }
 
     .ed-card {
-      background: var(--paper-card); border: 1.5px solid var(--ink);
-      border-radius: 24px; padding: 24px; margin-bottom: 22px; box-shadow: var(--shadow);
+      background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(60, 82, 56, 0.06);
     }
     .sec-head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      border-bottom: 1.5px dashed var(--border); padding-bottom: 10px; margin-bottom: 18px; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1.5px dashed var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
-    .sec-head h3 { font-size: 1.08rem; font-weight: 700; color: var(--sage-deep); }
-    .sec-num { font-size: 0.78rem; color: var(--petal-hot); font-weight: 700; }
-
-    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .type-card {
-      border: 1.5px solid var(--border); background: var(--paper); border-radius: 18px;
-      padding: 18px; cursor: pointer; transition: 0.2s; text-align: left;
-    }
-    .type-card.selected-econ { border: 2px solid var(--sage-deep); background: var(--sage-soft); box-shadow: 4px 4px 0 var(--sage); }
-    .type-card.selected-other { border: 2px solid var(--petal-hot); background: var(--petal-soft); box-shadow: 4px 4px 0 var(--petal); }
-    .type-card h4 { font-size: 1rem; margin-bottom: 4px; }
-    .type-card p { font-size: 0.8rem; color: var(--muted); }
-
-    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
-    .item-card {
-      border: 1.5px solid var(--border); border-radius: 18px; padding: 15px; background: var(--paper);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .item-card.in-cart { border-color: var(--petal-hot); background: var(--petal-soft); }
-    .item-cat { font-size: 0.72rem; color: var(--sage-deep); font-weight: 600; }
-    .item-name { font-size: 0.96rem; font-weight: 600; color: var(--ink); margin: 2px 0 4px; }
-    .stock-pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
-    .stock-ok { background: var(--sage-soft); color: var(--sage-deep); }
-    .stock-zero { background: #FDE2E7; color: #B42343; }
-
-    .qty-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .qty-btn {
-      width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--ink);
-      background: #FFF; font-weight: 700; cursor: pointer;
-    }
-    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .qty-val { font-weight: 700; min-width: 24px; text-align: center; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .field { display: flex; flex-direction: column; margin-bottom: 12px; text-align: left; }
-    .field label { font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
-    .input {
-      width: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--border);
-      background: var(--paper); font-family: 'Prompt', sans-serif; font-size: 0.92rem; color: var(--ink);
-    }
-    .input:focus { outline: none; border-color: var(--sage-deep); background: #FFF; }
-    .upload-box { border: 2px dashed var(--sage); background: var(--sage-soft); border-radius: 16px; padding: 16px; text-align: center; }
-    .preview-thumb { max-width: 100%; max-height: 180px; border-radius: 12px; margin-top: 10px; border: 1.5px solid var(--ink); }
+    .sec-head h3 { font-size: 1.04rem; font-weight: 700; color: var(--sage-deep); }
 
     .btn {
-      border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 20px;
-      font-family: 'Prompt', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      transition: 0.2s; background: #FFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 18px;
+      font-family: 'Prompt', sans-serif; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: 0.18s; background: #FFF; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--sage-deep); color: #FFF; box-shadow: 4px 4px 0 var(--petal); }
-    .btn-pink { background: var(--petal-hot); color: #FFF; box-shadow: 4px 4px 0 var(--pop-yellow); }
-    .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--sage-deep); color: #FFF; box-shadow: 3px 3px 0 var(--petal); }
+    .btn-pink { background: var(--petal-hot); color: #FFF; box-shadow: 3px 3px 0 var(--pop-yellow); }
+    .btn-sm { padding: 5px 12px; font-size: 0.78rem; }
     .btn-full { width: 100%; }
 
-    .req-card { border: 1.5px solid var(--ink); border-radius: 20px; padding: 18px 20px; background: var(--paper-card); margin-bottom: 16px; }
-    .req-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .status-badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 1.5px solid var(--ink); }
-    .st-pending { background: var(--pop-yellow); color: var(--ink); }
+    .input {
+      width: 100%; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--paper); font-family: 'Prompt', sans-serif; font-size: 0.9rem; color: var(--ink);
+    }
+    .input:focus { outline: none; border-color: var(--sage-deep); background: #FFF; }
+    .field { display: flex; flex-direction: column; margin-bottom: 12px; text-align: left; }
+    .field label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    /* Login */
+    .login-box {
+      max-width: 460px; margin: 36px auto; background: var(--card); border: 1.5px solid var(--ink);
+      border-radius: 26px; padding: 32px 24px; text-align: center; box-shadow: 7px 7px 0 var(--petal);
+    }
+    .otp-input { text-align: center; font-size: 1.5rem; letter-spacing: 0.35em; font-weight: 700; }
+    .junk-tip {
+      background: var(--petal-soft); border: 1px dashed var(--petal-hot); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.78rem; margin: 10px 0 14px; line-height: 1.5;
+    }
+
+    /* Shop & Cart */
+    .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 6px; margin-bottom: 10px; }
+    .cat-chip {
+      white-space: nowrap; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--card); font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--ink);
+    }
+    .cat-chip.active { background: var(--sage-deep); color: #FFF; border-color: var(--ink); }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+    .prod-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .prod-card.in-cart { border-color: var(--petal-hot); box-shadow: 4px 4px 0 var(--petal-soft); }
+    .prod-name { font-size: 0.94rem; font-weight: 600; line-height: 1.35; margin: 4px 0 6px; }
+    .stock-ok { background: var(--sage-soft); color: var(--sage-deep); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+    .stock-zero { background: #FDE2E7; color: #B42343; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+
+    .qty-stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: #FFF; }
+    .qty-stepper button { width: 30px; height: 28px; border: none; background: var(--paper); font-weight: 700; cursor: pointer; font-size: 1rem; }
+    .qty-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-stepper span { min-width: 28px; text-align: center; font-weight: 700; font-size: 0.86rem; }
+
+    .cart-group { background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px; margin-bottom: 14px; overflow: hidden; }
+    .cart-group-head {
+      background: var(--sage-soft); padding: 10px 16px; border-bottom: 1.5px solid var(--border);
+      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.88rem; color: var(--sage-deep);
+    }
+    .cart-row { padding: 14px 16px; border-bottom: 1px dashed var(--border); display: flex; align-items: center; gap: 12px; }
+    .cart-row:last-child { border-bottom: none; }
+    .chk-box { width: 20px; height: 20px; accent-color: var(--petal-hot); cursor: pointer; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-title { font-size: 0.92rem; font-weight: 600; }
+    .cart-item-meta { font-size: 0.75rem; color: var(--muted); }
+    .del-link { color: #B42343; background: none; border: none; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'Prompt', sans-serif; }
+
+    .sticky-bottom {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      background: #FFF; border-top: 1.5px solid var(--ink); padding: 12px 16px; box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    .sticky-bottom-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    /* Profile & Checkout */
+    .address-card {
+      background: var(--paper); border: 1.5px solid var(--sage); border-left: 6px solid var(--sage-deep);
+      border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .type-opt { border: 1.5px solid var(--border); background: var(--paper); border-radius: 14px; padding: 12px; cursor: pointer; text-align: left; }
+    .type-opt.sel-econ { border: 2px solid var(--sage-deep); background: var(--sage-soft); }
+    .type-opt.sel-other { border: 2px solid var(--petal-hot); background: var(--petal-soft); }
+    .upload-box { border: 2px dashed var(--sage); background: var(--sage-soft); border-radius: 14px; padding: 14px; text-align: center; }
+    .preview-thumb { max-width: 100%; max-height: 170px; border-radius: 10px; margin-top: 8px; border: 1.5px solid var(--ink); }
+
+    /* Status & Admin */
+    .req-card { border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px; background: var(--card); margin-bottom: 14px; }
+    .req-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .status-badge { padding: 3px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1.5px solid var(--ink); }
+    .st-pending { background: var(--pop-yellow); }
     .st-active { background: var(--petal-soft); color: var(--petal-hot); }
     .st-verifying { background: #E3F2FD; color: #1565C0; }
     .st-done { background: var(--sage-soft); color: var(--sage-deep); }
     .st-rejected { background: #FDE2E7; color: #A61B3A; }
 
-    .mini-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
-    .mini-step { text-align: center; font-size: 0.72rem; padding: 6px 4px; border-radius: 10px; background: var(--paper); color: var(--muted); border: 1px solid var(--border); }
+    .mini-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0; }
+    .mini-step { text-align: center; font-size: 0.7rem; padding: 5px 2px; border-radius: 8px; background: var(--paper); color: var(--muted); border: 1px solid var(--border); }
     .mini-step.done { background: var(--sage-soft); color: var(--sage-deep); border-color: var(--sage); font-weight: 600; }
     .mini-step.current { background: var(--petal-hot); color: #FFF; border-color: var(--ink); font-weight: 700; }
 
-    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .filter-pill { padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--paper); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .filter-pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .staff-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 8px; flex-wrap: wrap;
+    }
 
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #FFF; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500; z-index: 999; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
     .modal-bg {
       position: fixed; inset: 0; background: rgba(36, 41, 35, 0.55); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-box {
-      background: var(--paper-card); border: 1.5px solid var(--ink); border-radius: 24px;
-      padding: 24px; max-width: 480px; width: 100%; box-shadow: 8px 8px 0 var(--sage);
-      max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px; padding: 22px;
+      max-width: 480px; width: 100%; box-shadow: 7px 7px 0 var(--sage); max-height: 90vh; overflow-y: auto;
+    }
+    @media (max-width: 640px) {
+      .user-pill .u-text, .hide-xs { display: none; }
+      .brand-mini h1 { font-size: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <header class="masthead">
-    <div class="masthead-card">
-      <div>
-        <div class="brand-eyebrow">
-          <span class="tag-yellow mono">SMO ECON 69 • CATALOGUE</span>
-          <span class="tag-pink mono">CMU MAIL ONLY</span>
+  <!-- Topbar + ปุ่มรถเข็นมุมขวาบน -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini" onclick="if(state.user) switchView('shop')">
+        <div class="b-tags">
+          <span class="tag-yellow mono">SMO ECON 69</span>
+          <span id="adminRoleBadge" class="tag-pink hidden"></span>
         </div>
-        <h1 class="brand-title serif-italic">Economics Student Union <span>ยืม-คืนพัสดุ</span></h1>
-        <p class="brand-sub">ระบบยืม-คืนพัสดุ สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+        <h1 class="serif-italic">Econ Parcel <span>ยืม-คืนพัสดุ</span></h1>
       </div>
-      <div id="userChip" class="user-chip hidden">
-        <div id="userAvatarLetter" class="avatar-circle">C</div>
-        <div>
-          <div id="userNameDisp" class="u-name"></div>
-          <div id="userEmailDisp" class="u-mail mono"></div>
+
+      <div id="topbarRight" class="topbar-actions hidden">
+        <button class="cart-icon-btn" onclick="switchView('cart')" title="เปิดรถเข็นพัสดุ">
+          🛒 <span class="hide-xs">รถเข็น</span>
+          <span id="topCartBadge" class="cart-badge">0</span>
+        </button>
+        <div class="user-pill">
+          <div id="userAvatarLetter" class="avatar-dot">C</div>
+          <div class="u-text">
+            <div id="userNameDisp" style="font-weight:600; line-height:1.15;"></div>
+            <div id="userEmailDisp" class="mono" style="font-size:0.68rem; color:var(--muted);"></div>
+          </div>
+          <button class="btn btn-sm" style="padding:3px 9px;" onclick="logout()">ออก</button>
         </div>
-        <button class="btn btn-sm" onclick="logout()">ออก</button>
       </div>
-    </div>
-    <div class="binder-rings">
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
     </div>
   </header>
 
   <main class="container">
-    <!-- หน้าล็อกอิน CMU Mail (OTP 6 หลัก) -->
+    <!-- หน้าล็อกอิน CMU Mail OTP -->
     <section id="loginView" class="login-box">
-      <div class="login-badge mono">(00) CMU MAIL VERIFICATION</div>
-      <h2>ยืนยันตัวตนด้วย CMU Mail</h2>
-      <p>กรอกอีเมล <strong>@cmu.ac.th</strong> ของคุณ ระบบจะส่งรหัส OTP 6 หลักไปที่ Outlook เพื่อยืนยันตัวตนและใช้รับแจ้งเตือนกำหนดส่งคืน</p>
+      <span class="tag-sage mono">CMU MAIL VERIFICATION</span>
+      <h2 style="margin:10px 0 6px;">เข้าสู่ระบบด้วย CMU Mail</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:18px; line-height:1.6;">
+        กรอกอีเมล <strong>@cmu.ac.th</strong> เพื่อรับรหัส OTP 6 หลักทาง Outlook (จำล็อกอินให้ 7 วัน)
+      </p>
 
       <div id="otpStep1">
         <div class="field">
           <label>อีเมลมหาวิทยาลัยเชียงใหม่ *</label>
-          <input id="inLoginEmail" class="input mono" type="email" placeholder="name_surname@cmu.ac.th" autocomplete="email" onkeydown="if(event.key==='Enter') requestOtp();" />
+          <input id="inLoginEmail" class="input mono" type="email" placeholder="name_surname@cmu.ac.th" onkeydown="if(event.key==='Enter') requestOtp();" />
         </div>
         <button id="btnSendOtp" class="btn btn-primary btn-full" onclick="requestOtp()">ส่งรหัส OTP ไปที่ CMU Mail →</button>
       </div>
 
       <div id="otpStep2" class="hidden">
-        <div style="font-size:0.86rem; margin-bottom:10px;">
-          ส่งรหัสไปที่ <strong id="otpTargetEmail" class="mono"></strong> แล้ว
-        </div>
+        <div style="font-size:0.86rem; margin-bottom:10px;">ส่งรหัสไปที่ <strong id="otpTargetEmail" class="mono"></strong> แล้ว</div>
         <div class="field">
           <label>กรอกรหัส OTP 6 หลัก *</label>
           <input id="inLoginOtp" class="input mono otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" onkeydown="if(event.key==='Enter') verifyOtp();" />
         </div>
-        <div class="junk-tip">
-          💡 หากไม่พบในกล่องขาเข้าภายใน 1 นาที กรุณาเปิดแอป <strong>Outlook</strong> แล้วเช็กในโฟลเดอร์ <strong>อีเมลขยะ (Junk Email)</strong> ด้วยนะครับ
-        </div>
-        <button id="btnVerifyOtp" class="btn btn-pink btn-full" onclick="verifyOtp()">ยืนยันรหัสเข้าสู่ระบบ ✓</button>
-        <div style="display:flex; justify-content:space-between; margin-top:14px;">
+        <div class="junk-tip">💡 หากไม่พบในกล่องขาเข้า กรุณาเช็กในโฟลเดอร์ <strong>อีเมลขยะ (Junk Email)</strong> ในแอป Outlook ด้วยนะครับ</div>
+        <button id="btnVerifyOtp" class="btn btn-pink btn-full" onclick="verifyOtp()">ยืนยันเข้าสู่ระบบ ✓</button>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
           <button class="btn btn-sm" onclick="backToEmailStep()">← เปลี่ยนอีเมล</button>
-          <button class="btn btn-sm" onclick="requestOtp(true)">ส่งรหัสอีกครั้ง</button>
+          <button class="btn btn-sm" onclick="requestOtp(true)">ส่งรหัสใหม่</button>
         </div>
       </div>
     </section>
 
     <!-- หน้าแอปหลักหลังล็อกอิน -->
     <section id="appView" class="hidden">
-      <nav class="nav-tabs">
-        <button id="tabBtnBorrow" class="tab-btn active" onclick="switchTab('borrow')">
-          <span class="mono">(01)</span> ยืมพัสดุ
-        </button>
-        <button id="tabBtnStatus" class="tab-btn" onclick="switchTab('status')">
-          <span class="mono">(02)</span> ติดตามสถานะ & ส่งคืน
-        </button>
-        <button id="tabBtnAdmin" class="tab-btn admin-tab hidden" onclick="switchTab('admin')">
-          <span class="mono">(03)</span> จัดการฝ่ายพัสดุ (Admin)
-        </button>
-        <button class="btn btn-sm" style="margin-left:auto;" onclick="refreshData()">↻ รีเฟรชข้อมูล</button>
+      <nav class="nav-bar">
+        <button id="navShop" class="nav-btn active" onclick="switchView('shop')">🏪 คลังพัสดุ</button>
+        <button id="navCart" class="nav-btn" onclick="switchView('cart')">🛒 รถเข็น (<span id="navCartCount">0</span>)</button>
+        <button id="navStatus" class="nav-btn" onclick="switchView('status')">📦 ติดตามสถานะ & คืน</button>
+        <button id="navProfile" class="nav-btn" onclick="switchView('profile')">👤 ข้อมูลผู้ยืมที่บันทึก</button>
+        <button id="navAdmin" class="nav-btn admin-btn hidden" onclick="switchView('admin')">🛠️ แอดมินฝ่ายพัสดุ</button>
+        <button class="btn btn-sm" style="margin-left:auto;" onclick="refreshData()">↻ รีเฟรช</button>
       </nav>
 
-      <!-- TAB 1: ฟอร์มยืมพัสดุ -->
-      <div id="tabBorrow">
-        <div class="ed-card">
-          <div class="sec-head">
-            <h3>เลือกประเภทผู้ขอยืม</h3>
-            <span class="sec-num mono">STEP 01</span>
-          </div>
-          <div class="type-grid">
-            <div id="cardTypeEcon" class="type-card selected-econ" onclick="selectBorrowerType('เด็กอีค่อน')">
-              <h4>🌿 นักศึกษาคณะเศรษฐศาสตร์ (Econ CMU)</h4>
-              <p>สำหรับนักศึกษา ชมรม และฝ่ายต่างๆ ภายในคณะเศรษฐศาสตร์</p>
-            </div>
-            <div id="cardTypeOther" class="type-card" onclick="selectBorrowerType('นอกคณะ')">
-              <h4>🌸 นักศึกษานอกคณะ / หน่วยงานอื่นใน มช.</h4>
-              <p>สำหรับนักศึกษาต่างคณะ สโมสร หรือชมรมส่วนกลาง (โปรดระบุคณะ/สังกัด)</p>
-            </div>
-          </div>
+      <!-- VIEW 1: คลังพัสดุ -->
+      <div id="viewShop">
+        <div class="ed-card" style="padding:16px 18px;">
+          <input id="searchCatalog" class="input" type="text" placeholder="🔍 ค้นหาชื่อพัสดุ รหัส หรือหมวดหมู่..." oninput="resetCatalogLimit(); renderCatalog();" />
+          <div id="catChipsRow" class="cat-scroll"></div>
+          <div id="catalogGrid" class="shop-grid"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: รถเข็นพัสดุ (Shopee Style) -->
+      <div id="viewCart" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="font-size:1.15rem; color:var(--sage-deep);">🛒 รถเข็นพัสดุ (<span id="cartTitleCount">0</span>)</h2>
+          <button class="btn btn-sm" onclick="switchView('shop')">+ เลือกพัสดุเพิ่ม</button>
+        </div>
+        <div id="cartGroupsContainer"></div>
+      </div>
+
+      <!-- VIEW 3: ยืนยันการยืม (Checkout) -->
+      <div id="viewCheckout" class="hidden">
+        <div style="margin-bottom:12px;">
+          <button class="btn btn-sm" onclick="switchView('cart')">← กลับไปหน้ารถเข็น</button>
         </div>
 
         <div class="ed-card">
           <div class="sec-head">
-            <h3>เลือกพัสดุจากคลัง (<span id="cartBadgeCount">0</span> รายการในตะกร้า)</h3>
-            <span class="sec-num mono">STEP 02</span>
+            <h3>📍 ข้อมูลผู้ยืม</h3>
+            <button id="btnToggleAddrEdit" class="btn btn-sm" onclick="toggleCheckoutProfileForm()">แก้ไขข้อมูล</button>
           </div>
-          <div class="form-grid" style="margin-bottom:4px;">
-            <input id="searchCatalog" class="input" type="text" placeholder="🔍 ค้นหาชื่อพัสดุ หรือรหัสพัสดุ..." oninput="resetCatalogLimit(); renderCatalog();" />
-            <select id="categoryFilter" class="input" onchange="resetCatalogLimit(); renderCatalog();">
-              <option value="ALL">📦 ทุกหมวดหมู่พัสดุ</option>
-            </select>
-          </div>
-          <div id="catalogGrid" class="catalog-grid"></div>
-        </div>
+          <div id="checkoutAddressSummary"></div>
 
-        <div class="ed-card">
-          <div class="sec-head">
-            <h3>ข้อมูลผู้ยืม วัตถุประสงค์ และกำหนดเวลา</h3>
-            <span class="sec-num mono">STEP 03</span>
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label>ชื่อ-นามสกุล *</label>
-              <input id="inFullName" class="input" type="text" placeholder="เช่น นายณกฤษณ์ บุญเกตุ" />
+          <div id="checkoutProfileEditor" class="hidden" style="margin-top:14px;">
+            <div class="type-grid">
+              <div id="coTypeEcon" class="type-opt sel-econ" onclick="setFormBorrowerType('เด็กอีค่อน')"><strong>🌿 เด็กอีค่อน (คณะเศรษฐศาสตร์)</strong></div>
+              <div id="coTypeOther" class="type-opt" onclick="setFormBorrowerType('นอกคณะ')"><strong>🌸 นักศึกษานอกคณะ / อื่นๆ</strong></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>ชื่อ-นามสกุล *</label><input id="inFullName" class="input" type="text" placeholder="เช่น นายณกฤษณ์ บุญเกตุ" /></div>
+              <div class="field"><label>รหัสนักศึกษา (9 หลัก) *</label><input id="inStdId" class="input" type="text" maxlength="9" placeholder="เช่น 671610xxx" /></div>
+              <div class="field"><label>เบอร์โทรศัพท์ *</label><input id="inPhone" class="input" type="tel" placeholder="เช่น 08x-xxx-xxxx" /></div>
+              <div id="coFacultyWrap" class="field hidden"><label>คณะ / สังกัด *</label><input id="inFaculty" class="input" type="text" placeholder="ระบุคณะหรือหน่วยงาน" /></div>
             </div>
             <div class="field">
-              <label>รหัสนักศึกษา (9 หลัก) *</label>
-              <input id="inStdId" class="input" type="text" maxlength="9" placeholder="เช่น 671610xxx" />
-            </div>
-            <div class="field">
-              <label>เบอร์โทรศัพท์ที่ติดต่อได้ *</label>
-              <input id="inPhone" class="input" type="tel" placeholder="เช่น 08x-xxx-xxxx" />
-            </div>
-            <div id="facultyFieldWrap" class="field hidden">
-              <label>คณะ / สังกัด (สำหรับผู้ยืมนอกคณะ) *</label>
-              <input id="inFaculty" class="input" type="text" placeholder="เช่น คณะบริหารธุรกิจ / ชมรม..." />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>วัตถุประสงค์ที่จะนำไปใช้ (ระบุชื่อกิจกรรม/โครงการ) *</label>
-            <textarea id="inPurpose" class="input" rows="2" placeholder="เช่น ใช้สำหรับจัดกิจกรรมเปิดบ้านชมรม / งานรับน้อง..."></textarea>
-          </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label>วันและเวลารับของ (ยืม) *</label>
-              <input id="inBorrowDT" class="input" type="datetime-local" />
-            </div>
-            <div class="field">
-              <label>วันและเวลาส่งคืน (ระบบจะเตือนเมลล่วงหน้า 24 ชม.) *</label>
-              <input id="inReturnDT" class="input" type="datetime-local" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>แนบรูปบัตรนักศึกษา (เก็บแบบส่วนตัว ดูได้เฉพาะฝ่ายพัสดุ) *</label>
-            <div class="upload-box">
-              <input id="inIdCardFile" type="file" accept="image/*" onchange="previewCompressedImage(this, 'idCard')" />
-              <div style="font-size:0.78rem; color:var(--sage-deep); margin-top:6px;">
-                สามารถถ่ายรูปบัตร นศ. หรือแคปบัตรนักศึกษาจากแอป CMU Mobile ได้เลย
+              <label>รูปบัตรนักศึกษา (ส่วนตัว ดูได้เฉพาะฝ่ายพัสดุ) *</label>
+              <div id="savedIdCardNotice" class="hidden" style="margin-bottom:8px; font-size:0.82rem; color:var(--sage-deep); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span>✅ มีรูปบัตร นศ. ที่บันทึกไว้แล้ว (ไม่ต้องอัปโหลดใหม่ หรือเลือกไฟล์ด้านล่างเพื่อเปลี่ยน)</span>
+                <button type="button" class="btn btn-sm" onclick="viewSavedProfileCard()">ดูบัตรที่บันทึก</button>
               </div>
-              <img id="idCardPreview" class="preview-thumb hidden" alt="ตัวอย่างบัตรนักศึกษา" />
+              <div class="upload-box">
+                <input id="inIdCardFile" type="file" accept="image/*" onchange="previewCompressedImage(this, 'idCard')" />
+                <img id="idCardPreview" class="preview-thumb hidden" alt="บัตรนักศึกษา" />
+              </div>
             </div>
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600; cursor:pointer; color:var(--sage-deep);">
+              <input id="chkSaveProfile" type="checkbox" class="chk-box" checked />
+              บันทึกข้อมูลผู้ยืมและบัตร นศ. ไว้ใช้ครั้งถัดไปอัตโนมัติ
+            </label>
           </div>
+        </div>
 
-          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-            <button id="btnSubmitBorrow" class="btn btn-primary" onclick="submitBorrowForm()">ส่งคำขอยืมพัสดุ →</button>
+        <div class="ed-card">
+          <div class="sec-head"><h3>📦 รายการพัสดุที่จะยืม (<span id="coItemCount">0</span> ชิ้น)</h3></div>
+          <div id="checkoutItemsList"></div>
+        </div>
+
+        <div class="ed-card">
+          <div class="sec-head"><h3>🗓️ กำหนดเวลายืม-คืน และวัตถุประสงค์</h3></div>
+          <div class="field">
+            <label>วัตถุประสงค์ที่จะนำไปใช้ (ชื่อกิจกรรม/โครงการ) *</label>
+            <textarea id="inPurpose" class="input" rows="2" placeholder="เช่น ใช้สำหรับจัดกิจกรรมชมรม / งานรับน้อง..."></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>วันและเวลารับของ (ยืม) *</label><input id="inBorrowDT" class="input" type="datetime-local" /></div>
+            <div class="field"><label>วันและเวลาส่งคืน (แจ้งเตือนเมลล่วงหน้า 24 ชม.) *</label><input id="inReturnDT" class="input" type="datetime-local" /></div>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button id="btnSubmitBorrow" class="btn btn-pink" onclick="submitBorrowForm()">ยืนยันส่งคำขอยืมพัสดุ →</button>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: ติดตามสถานะ & ถ่ายรูปคืน -->
-      <div id="tabStatus" class="hidden">
+      <!-- VIEW 4: ติดตามสถานะ & คืน -->
+      <div id="viewStatus" class="hidden">
         <div class="ed-card">
-          <div class="sec-head">
-            <h3>ประวัติและสถานะการยืม-คืนของคุณ</h3>
-            <span class="sec-num mono">LIVE TRACKING</span>
-          </div>
+          <div class="sec-head"><h3>📦 ประวัติและสถานะการยืม-คืนของคุณ</h3></div>
           <div id="myRequestsList"></div>
         </div>
       </div>
 
-      <!-- TAB 3: แอดมินฝ่ายพัสดุ (สโมสรฯ) -->
-      <div id="tabAdmin" class="hidden">
+      <!-- VIEW 5: จัดการข้อมูลผู้ยืมที่บันทึกไว้ -->
+      <div id="viewProfile" class="hidden">
         <div class="ed-card">
-          <div class="sec-head">
-            <h3>แผงควบคุมฝ่ายพัสดุ สโมสรนักศึกษาคณะเศรษฐศาสตร์</h3>
-            <span class="sec-num mono">ADMIN PORTAL</span>
+          <div class="sec-head"><h3>👤 ข้อมูลผู้ยืมที่บันทึกไว้ (ใช้กรอกอัตโนมัติทุกครั้งที่ยืม)</h3></div>
+          <div class="type-grid">
+            <div id="pfTypeEcon" class="type-opt sel-econ" onclick="setProfilePageType('เด็กอีค่อน')"><strong>🌿 เด็กอีค่อน (คณะเศรษฐศาสตร์)</strong></div>
+            <div id="pfTypeOther" class="type-opt" onclick="setProfilePageType('นอกคณะ')"><strong>🌸 นักศึกษานอกคณะ / อื่นๆ</strong></div>
           </div>
-          <div class="filter-row" id="adminFilterRow">
-            <button class="filter-pill active" onclick="setAdminFilter('ทั้งหมด', this)">ทั้งหมด</button>
-            <button class="filter-pill" onclick="setAdminFilter('รออนุมัติ', this)">รออนุมัติ</button>
-            <button class="filter-pill" onclick="setAdminFilter('กำลังยืม', this)">กำลังยืม</button>
-            <button class="filter-pill" onclick="setAdminFilter('รอตรวจรับคืน', this)">รอตรวจรับคืน</button>
-            <button class="filter-pill" onclick="setAdminFilter('คืนเรียบร้อย', this)">คืนเรียบร้อย</button>
+          <div class="form-grid">
+            <div class="field"><label>ชื่อ-นามสกุล *</label><input id="pfFullName" class="input" type="text" placeholder="นาย/นางสาว..." /></div>
+            <div class="field"><label>รหัสนักศึกษา (9 หลัก) *</label><input id="pfStdId" class="input" type="text" maxlength="9" /></div>
+            <div class="field"><label>เบอร์โทรศัพท์ *</label><input id="pfPhone" class="input" type="tel" /></div>
+            <div id="pfFacultyWrap" class="field hidden"><label>คณะ / สังกัด *</label><input id="pfFaculty" class="input" type="text" /></div>
           </div>
-          <div id="adminRequestsList"></div>
+          <div class="field">
+            <label>รูปบัตรนักศึกษา (อัปโหลดไว้ครั้งเดียว ใช้ซ้ำได้เลย)</label>
+            <div id="pfSavedCardRow" class="hidden" style="margin-bottom:8px; font-size:0.82rem; color:var(--sage-deep); display:flex; align-items:center; gap:8px;">
+              <span>✅ บันทึกรูปบัตร นศ. ไว้ในระบบแล้ว</span>
+              <button type="button" class="btn btn-sm" onclick="viewSavedProfileCard()">ดูรูปบัตรที่บันทึก</button>
+            </div>
+            <div class="upload-box">
+              <input id="pfIdCardFile" type="file" accept="image/*" onchange="previewCompressedImage(this, 'profileCard')" />
+              <img id="pfIdCardPreview" class="preview-thumb hidden" alt="ตัวอย่างบัตร" />
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <button id="btnSaveProfileOnly" class="btn btn-primary" onclick="saveProfileStandalone()">💾 บันทึกข้อมูลผู้ยืม</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 6: แอดมินฝ่ายพัสดุ -->
+      <div id="viewAdmin" class="hidden">
+        <div class="ed-card">
+          <div class="sec-head"><h3>🛠️ แผงจัดการฝ่ายพัสดุ สโมสรนักศึกษาคณะเศรษฐศาสตร์</h3></div>
+          <div class="subtabs">
+            <button id="subTabAdminReqs" class="btn btn-sm btn-primary" onclick="switchAdminSub('reqs')">📋 คำขอยืม-คืนทั้งหมด</button>
+            <button id="subTabAdminStaff" class="btn btn-sm" onclick="switchAdminSub('staff')">👥 จัดการทีมฝ่ายพัสดุ (<span id="staffCountDisp">0</span>)</button>
+          </div>
+
+          <div id="adminSubReqs">
+            <div class="cat-scroll" id="adminFilterRow" style="padding-top:0;">
+              <button class="cat-chip active" onclick="setAdminFilter('ทั้งหมด', this)">ทั้งหมด</button>
+              <button class="cat-chip" onclick="setAdminFilter('รออนุมัติ', this)">รออนุมัติ</button>
+              <button class="cat-chip" onclick="setAdminFilter('กำลังยืม', this)">กำลังยืม</button>
+              <button class="cat-chip" onclick="setAdminFilter('รอตรวจรับคืน', this)">รอตรวจรับคืน</button>
+              <button class="cat-chip" onclick="setAdminFilter('คืนเรียบร้อย', this)">คืนเรียบร้อย</button>
+            </div>
+            <div id="adminRequestsList"></div>
+          </div>
+
+          <div id="adminSubStaff" class="hidden">
+            <div style="background:var(--petal-soft); border:1.5px dashed var(--petal-hot); border-radius:16px; padding:14px; margin-bottom:16px;">
+              <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px; color:var(--petal-hot);">+ เพิ่มสิทธิ์ฝ่ายพัสดุ / กรรมการสโมสรฯ</div>
+              <div class="form-grid">
+                <input id="inStaffEmail" class="input mono" type="email" placeholder="อีเมล @cmu.ac.th ของเพื่อน" />
+                <input id="inStaffName" class="input" type="text" placeholder="ชื่อ-นามสกุล หรือชื่อเล่น" />
+                <input id="inStaffRole" class="input" type="text" value="ฝ่ายพัสดุ สโมสรฯ" placeholder="ตำแหน่ง/ฝ่าย" />
+              </div>
+              <div style="text-align:right; margin-top:10px;">
+                <button id="btnAddStaff" class="btn btn-pink btn-sm" onclick="addAdminStaff()">+ เพิ่มเข้าทีมฝ่ายพัสดุ</button>
+              </div>
+            </div>
+            <div id="adminStaffList"></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal ถ่ายรูปส่งคืนพัสดุ -->
-  <div id="returnModal" class="modal-bg hidden">
-    <div class="modal-box">
-      <div class="sec-head">
-        <h3>ถ่ายรูปยืนยันการส่งคืนพัสดุ</h3>
-        <span id="returnModalReqId" class="sec-num mono"></span>
-      </div>
-      <div class="upload-box">
-        <input id="inReturnPhoto" type="file" accept="image/*" capture="environment" onchange="previewCompressedImage(this, 'returnPhoto')" />
-        <div style="font-size:0.78rem; color:var(--sage-deep); margin-top:6px;">
-          ถ่ายภาพพัสดุทั้งหมดที่จุดส่งคืนให้ชัดเจน เพื่อให้ฝ่ายพัสดุกดตรวจรับ
+  <!-- แถบล่างของหน้ารถเข็น -->
+  <div id="cartStickyBar" class="sticky-bottom hidden">
+    <div class="sticky-bottom-inner">
+      <label style="display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem; cursor:pointer;">
+        <input id="chkSelectAllCart" type="checkbox" class="chk-box" onchange="toggleSelectAllCart(this.checked)" />
+        ทั้งหมด
+      </label>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="text-align:right; font-size:0.82rem; line-height:1.2;">
+          <div>เลือกแล้ว <strong id="stickySelectedQty" style="color:var(--petal-hot);">0</strong> ชิ้น</div>
+          <div style="color:var(--muted); font-size:0.72rem;" id="stickySelectedTypes">0 รายการ</div>
         </div>
-        <img id="returnPhotoPreview" class="preview-thumb hidden" alt="รูปหลักฐานตอนคืน" />
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-        <button class="btn" onclick="closeModal('returnModal')">ยกเลิก</button>
-        <button id="btnConfirmReturnUpload" class="btn btn-pink" onclick="submitReturnPhoto()">ยืนยันส่งรูปคืน</button>
+        <button id="btnProceedCheckout" class="btn btn-pink" onclick="goToCheckout()">ดำเนินการยืม (0)</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal แสดงรูปส่วนตัว -->
+  <div id="toastBox" class="toast hidden"></div>
+
+  <!-- Modal ถ่ายรูปส่งคืน -->
+  <div id="returnModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="sec-head"><h3>📸 ถ่ายรูปยืนยันการคืน</h3><span id="returnModalReqId" class="mono" style="font-size:0.8rem;"></span></div>
+      <div class="upload-box">
+        <input id="inReturnPhoto" type="file" accept="image/*" capture="environment" onchange="previewCompressedImage(this, 'returnPhoto')" />
+        <div style="font-size:0.76rem; color:var(--sage-deep); margin-top:6px;">ถ่ายรูปพัสดุที่นำมาคืนให้ครบถ้วนเพื่อให้ฝ่ายพัสดุกดตรวจรับ</div>
+        <img id="returnPhotoPreview" class="preview-thumb hidden" alt="รูปคืนพัสดุ" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button class="btn btn-sm" onclick="closeModal('returnModal')">ยกเลิก</button>
+        <button id="btnConfirmReturnUpload" class="btn btn-pink btn-sm" onclick="submitReturnPhoto()">ยืนยันส่งรูปคืน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ดูรูปส่วนตัว -->
   <div id="imageModal" class="modal-bg hidden" onclick="closeModal('imageModal')">
     <div class="modal-box" onclick="event.stopPropagation()" style="text-align:center;">
-      <h3 id="imageModalTitle" style="margin-bottom:12px;">กำลังโหลดรูปภาพ...</h3>
+      <h3 id="imageModalTitle" style="margin-bottom:10px; font-size:1rem;">กำลังโหลด...</h3>
       <img id="imageModalImg" class="preview-thumb hidden" style="max-height:65vh;" alt="หลักฐาน" />
-      <div style="margin-top:16px;"><button class="btn" onclick="closeModal('imageModal')">ปิดหน้าต่าง</button></div>
+      <div style="margin-top:14px;"><button class="btn btn-sm" onclick="closeModal('imageModal')">ปิด</button></div>
     </div>
   </div>
 
@@ -447,32 +491,25 @@
   <div id="alertModal" class="modal-bg hidden">
     <div class="modal-box" style="text-align:center;">
       <h3 id="alertTitle" style="margin-bottom:8px; color:var(--sage-deep);"></h3>
-      <p id="alertMsg" style="font-size:0.9rem; color:var(--muted); line-height:1.6; margin-bottom:18px; white-space:pre-line;"></p>
-      <button class="btn btn-primary" onclick="closeModal('alertModal')">รับทราบ</button>
+      <p id="alertMsg" style="font-size:0.88rem; color:var(--muted); line-height:1.6; margin-bottom:16px; white-space:pre-line;"></p>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('alertModal')">รับทราบ</button>
     </div>
   </div>
 
   <script>
-    /* =========================================================
-       แก้แค่บรรทัดเดียว: วาง Web App URL ของ Google Apps Script ที่นี่
-       ========================================================= */
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzoY3DVtahK7ydJ5ftmukefbfVHJ9LTavzz5AcvNbxQctedafZ0L7NmW8PA2np7iv21/exec';
 
     let catalogLimit = 40;
+    let activeCategory = 'ALL';
+    let toastTimer = null;
+
     let state = {
       sessionToken: localStorage.getItem('smo_session_token') || '',
-      pendingEmail: '',
-      user: null,
-      isAdmin: false,
-      borrowerType: 'เด็กอีค่อน',
-      catalog: [],
-      cart: {},
-      myRequests: [],
-      adminRequests: [],
-      adminFilter: 'ทั้งหมด',
-      idCardBase64: '',
-      returnPhotoBase64: '',
-      activeReturnReqId: ''
+      pendingEmail: '', user: null, isAdmin: false, profile: null,
+      catalog: [], cart: {}, myRequests: [], adminRequests: [], adminList: [],
+      adminFilter: 'ทั้งหมด', currentView: 'shop',
+      coBorrowerType: 'เด็กอีค่อน', pfBorrowerType: 'เด็กอีค่อน',
+      idCardBase64: '', profileCardBase64: '', returnPhotoBase64: '', activeReturnReqId: ''
     };
 
     window.addEventListener('load', () => {
@@ -480,17 +517,19 @@
     });
 
     function escHtml(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.innerText = msg; box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2200);
+    }
+    function cartStorageKey() { return 'smo_cart_' + (state.user ? state.user.email : 'guest'); }
+    function saveCartLocal() { try { localStorage.setItem(cartStorageKey(), JSON.stringify(state.cart)); } catch (e) {} }
+    function loadCartLocal() { try { state.cart = JSON.parse(localStorage.getItem(cartStorageKey()) || '{}'); } catch (e) { state.cart = {}; } }
 
     async function callApi(action, extra = {}) {
-      if (GAS_API_URL.startsWith('วาง_')) {
-        throw new Error('กรุณานำ Web App URL ของ Google Apps Script มาใส่ในตัวแปร GAS_API_URL ในไฟล์ index.html ก่อนครับ');
-      }
       const res = await fetch(GAS_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -505,7 +544,7 @@
       const raw = isResend ? state.pendingEmail : document.getElementById('inLoginEmail').value;
       const email = String(raw || '').replace(/[\s\u200B-\u200D\uFEFF\u00A0]/g, '').toLowerCase();
       if (!/^[^\s@]+@cmu\.ac\.th$/.test(email)) {
-        return showAlert('อีเมลไม่ถูกต้อง', `กรุณากรอกอีเมลที่ลงท้ายด้วย @cmu.ac.th เท่านั้นครับ\n(ค่าที่ระบบอ่านได้: "${email || 'ว่างเปล่า'}")`);
+        return showAlert('อีเมลไม่ถูกต้อง', `กรุณากรอกอีเมล @cmu.ac.th เท่านั้นครับ\n(ค่าที่ระบบอ่านได้: "${email || 'ว่างเปล่า'}")`);
       }
       document.getElementById('inLoginEmail').value = email;
       const btn = document.getElementById('btnSendOtp');
@@ -518,12 +557,9 @@
         document.getElementById('otpStep2').classList.remove('hidden');
         document.getElementById('inLoginOtp').value = '';
         document.getElementById('inLoginOtp').focus();
-        if (isResend) showAlert('ส่งรหัสใหม่แล้ว', 'กรุณาเช็กอีเมลล่าสุดใน Outlook (รวมถึงโฟลเดอร์ Junk Email) ครับ');
-      } catch (err) {
-        showAlert('ส่ง OTP ไม่สำเร็จ', err.message);
-      } finally {
-        btn.disabled = false; btn.innerText = 'ส่งรหัส OTP ไปที่ CMU Mail →';
-      }
+        if (isResend) showToast('ส่งรหัส OTP ใหม่เรียบร้อยแล้ว');
+      } catch (err) { showAlert('ส่ง OTP ไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = 'ส่งรหัส OTP ไปที่ CMU Mail →'; }
     }
 
     function backToEmailStep() {
@@ -533,9 +569,7 @@
 
     async function verifyOtp() {
       const otp = document.getElementById('inLoginOtp').value.replace(/\s+/g, '');
-      if (!/^\d{6}$/.test(otp)) {
-        return showAlert('รหัสไม่ครบ', 'กรุณากรอกรหัส OTP ตัวเลข 6 หลักครับ');
-      }
+      if (!/^\d{6}$/.test(otp)) return showAlert('รหัสไม่ครบ', 'กรุณากรอกรหัส OTP ตัวเลข 6 หลักครับ');
       const btn = document.getElementById('btnVerifyOtp');
       btn.disabled = true; btn.innerText = 'กำลังตรวจสอบ...';
       try {
@@ -543,141 +577,337 @@
         state.sessionToken = res.sessionToken;
         localStorage.setItem('smo_session_token', state.sessionToken);
         await refreshData();
-      } catch (err) {
-        showAlert('ยืนยันไม่สำเร็จ', err.message);
-      } finally {
-        btn.disabled = false; btn.innerText = 'ยืนยันรหัสเข้าสู่ระบบ ✓';
-      }
+      } catch (err) { showAlert('ยืนยันไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = 'ยืนยันเข้าสู่ระบบ ✓'; }
     }
 
     async function refreshData(silentFail = false) {
       try {
         const res = await callApi('init');
-        state.user = res.user;
-        state.isAdmin = res.isAdmin;
-        state.catalog = res.catalog || [];
-        state.myRequests = res.myRequests || [];
-        state.adminRequests = res.adminRequests || [];
+        state.user = res.user; state.isAdmin = res.isAdmin; state.profile = res.profile || null;
+        state.catalog = res.catalog || []; state.myRequests = res.myRequests || [];
+        state.adminRequests = res.adminRequests || []; state.adminList = res.adminList || [];
+
+        loadCartLocal();
+        Object.keys(state.cart).forEach(code => {
+          const found = state.catalog.find(x => x.code === code);
+          if (!found || found.available <= 0) delete state.cart[code];
+          else if (state.cart[code].qty > found.available) state.cart[code].qty = found.available;
+        });
+        saveCartLocal();
 
         document.getElementById('loginView').classList.add('hidden');
         document.getElementById('appView').classList.remove('hidden');
-        document.getElementById('userChip').classList.remove('hidden');
+        document.getElementById('topbarRight').classList.remove('hidden');
         document.getElementById('userAvatarLetter').innerText = (res.user.email || 'C').charAt(0).toUpperCase();
-        document.getElementById('userNameDisp').innerText = res.isAdmin ? res.user.name + ' (Admin)' : res.user.name;
+        document.getElementById('userNameDisp').innerText = res.user.name;
         document.getElementById('userEmailDisp').innerText = res.user.email;
-        document.getElementById('tabBtnAdmin').classList.toggle('hidden', !res.isAdmin);
 
-        if (state.myRequests.length > 0 && !document.getElementById('inFullName').value) {
-          const last = state.myRequests[0];
-          document.getElementById('inFullName').value = last.fullName || '';
-          document.getElementById('inStdId').value = last.stdId || '';
-          document.getElementById('inPhone').value = last.phone || '';
-        }
-        populateCategoryDropdown();
+        const roleBadge = document.getElementById('adminRoleBadge');
+        roleBadge.classList.toggle('hidden', !res.isAdmin);
+        if (res.isAdmin) roleBadge.innerText = '🛠️ ' + (res.user.role || 'ฝ่ายพัสดุ');
+        document.getElementById('navAdmin').classList.toggle('hidden', !res.isAdmin);
+
+        syncProfileToForms();
+        renderCategoryChips();
         renderCatalog();
+        updateCartBadges();
+        renderCartView();
         renderMyRequests();
-        if (state.isAdmin) renderAdminRequests();
+        if (state.isAdmin) { renderAdminRequests(); renderAdminStaffList(); }
       } catch (err) {
-        localStorage.removeItem('smo_session_token');
-        state.sessionToken = '';
+        localStorage.removeItem('smo_session_token'); state.sessionToken = '';
         document.getElementById('loginView').classList.remove('hidden');
         document.getElementById('appView').classList.add('hidden');
-        document.getElementById('userChip').classList.add('hidden');
+        document.getElementById('topbarRight').classList.add('hidden');
         if (!silentFail) showAlert('เข้าสู่ระบบไม่สำเร็จ', err.message);
       }
     }
 
-    function logout() {
-      localStorage.removeItem('smo_session_token');
-      location.reload();
-    }
+    function logout() { localStorage.removeItem('smo_session_token'); location.reload(); }
 
-    function switchTab(tab) {
-      ['borrow', 'status', 'admin'].forEach(t => {
-        document.getElementById('tab' + cap(t)).classList.toggle('hidden', t !== tab);
-        document.getElementById('tabBtn' + cap(t)).classList.toggle('active', t === tab);
-      });
-    }
     const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-
-    function selectBorrowerType(type) {
-      state.borrowerType = type;
-      const isEcon = type === 'เด็กอีค่อน';
-      document.getElementById('cardTypeEcon').className = 'type-card' + (isEcon ? ' selected-econ' : '');
-      document.getElementById('cardTypeOther').className = 'type-card' + (!isEcon ? ' selected-other' : '');
-      document.getElementById('facultyFieldWrap').classList.toggle('hidden', isEcon);
+    function switchView(view) {
+      state.currentView = view;
+      ['shop', 'cart', 'checkout', 'status', 'profile', 'admin'].forEach(v => {
+        document.getElementById('view' + cap(v)).classList.toggle('hidden', v !== view);
+        const nav = document.getElementById('nav' + cap(v));
+        if (nav) nav.classList.toggle('active', v === view);
+      });
+      document.getElementById('cartStickyBar').classList.toggle('hidden', view !== 'cart');
+      if (view === 'cart') renderCartView();
+      if (view === 'profile') syncProfileToForms();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /* ---- คลังพัสดุ & รถเข็น ---- */
     function resetCatalogLimit() { catalogLimit = 40; }
     function loadMoreCatalog() { catalogLimit += 40; renderCatalog(); }
 
-    function populateCategoryDropdown() {
-      const sel = document.getElementById('categoryFilter');
-      if (!sel) return;
-      const prev = sel.value || 'ALL';
+    function renderCategoryChips() {
       const cats = [...new Set(state.catalog.map(it => it.category).filter(Boolean))];
-      sel.innerHTML = `<option value="ALL">📦 ทุกหมวดหมู่ (${state.catalog.length} รายการ)</option>` +
-        cats.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');
-      if (cats.includes(prev)) sel.value = prev;
+      const allBtn = `<button class="cat-chip ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">ทั้งหมด (${state.catalog.length})</button>`;
+      document.getElementById('catChipsRow').innerHTML = allBtn + cats.map(c =>
+        `<button class="cat-chip ${activeCategory === c ? 'active' : ''}" onclick="selectCategory('${encodeURIComponent(c)}')">${escHtml(c)}</button>`
+      ).join('');
+    }
+
+    function selectCategory(encCat) {
+      activeCategory = encCat === 'ALL' ? 'ALL' : decodeURIComponent(encCat);
+      resetCatalogLimit(); renderCategoryChips(); renderCatalog();
     }
 
     function renderCatalog() {
       const q = (document.getElementById('searchCatalog').value || '').toLowerCase().trim();
-      const cat = document.getElementById('categoryFilter')?.value || 'ALL';
-      const filtered = state.catalog.filter(it => {
-        const matchCat = cat === 'ALL' || it.category === cat;
-        const matchQ = !q || it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.code.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
+      const filtered = state.catalog.filter(it =>
+        (activeCategory === 'ALL' || it.category === activeCategory) &&
+        (!q || it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.code.toLowerCase().includes(q))
+      );
       const grid = document.getElementById('catalogGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">ไม่พบพัสดุที่ค้นหา</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted);">ไม่พบพัสดุที่ค้นหา</div>';
         return;
       }
-
       const visible = filtered.slice(0, catalogLimit);
       let html = visible.map(it => {
-        const qty = state.cart[it.code] || 0;
+        const qty = state.cart[it.code] ? state.cart[it.code].qty : 0;
         const safeCode = encodeURIComponent(it.code);
-        const noteHtml = (it.note && it.note !== '-')
-          ? `<div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">หมายเหตุ: ${escHtml(it.note)}</div>`
-          : '';
+        const noteHtml = (it.note && it.note !== '-') ? `<div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">หมายเหตุ: ${escHtml(it.note)}</div>` : '';
+        const actionHtml = it.available <= 0
+          ? `<button class="btn btn-sm btn-full" disabled>ถูกยืมหมดชั่วคราว</button>`
+          : (qty === 0
+            ? `<button class="btn btn-primary btn-sm btn-full" onclick="addToCart('${safeCode}')">+ ใส่รถเข็น</button>`
+            : `<div style="display:flex; justify-content:space-between; align-items:center;">
+                 <span style="font-size:0.76rem; color:var(--petal-hot); font-weight:600;">อยู่ในรถเข็นแล้ว</span>
+                 <div class="qty-stepper">
+                   <button onclick="changeCartQty('${safeCode}', -1)">−</button><span>${qty}</span>
+                   <button onclick="changeCartQty('${safeCode}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
+                 </div>
+               </div>`);
         return `
-          <div class="item-card ${qty > 0 ? 'in-cart' : ''}">
+          <div class="prod-card ${qty > 0 ? 'in-cart' : ''}">
             <div>
-              <div class="item-cat mono">${escHtml(it.category)} • ${escHtml(it.code)}</div>
-              <div class="item-name">${escHtml(it.name)}</div>
-              <span class="stock-pill ${it.available > 0 ? 'stock-ok' : 'stock-zero'}">
-                ${it.available > 0 ? 'ว่าง ' + it.available + ' / ' + it.total : 'ถูกยืมหมดชั่วคราว'}
-              </span>
+              <div style="font-size:0.7rem; color:var(--sage-deep); font-weight:600;" class="mono">${escHtml(it.category)} • ${escHtml(it.code)}</div>
+              <div class="prod-name">${escHtml(it.name)}</div>
+              <span class="${it.available > 0 ? 'stock-ok' : 'stock-zero'}">ว่าง ${it.available} / ${it.total}</span>
               ${noteHtml}
             </div>
-            <div class="qty-bar">
-              <button class="qty-btn" onclick="changeQty('${safeCode}', -1)" ${qty <= 0 ? 'disabled' : ''}>−</button>
-              <span class="qty-val">${qty}</span>
-              <button class="qty-btn" onclick="changeQty('${safeCode}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
-            </div>
+            <div>${actionHtml}</div>
           </div>`;
       }).join('');
-
       if (filtered.length > visible.length) {
-        html += `<div style="grid-column:1/-1; text-align:center; margin-top:8px;">
-          <button class="btn btn-sm" onclick="loadMoreCatalog()">ดูรายการเพิ่มเติม (แสดง ${visible.length} จาก ${filtered.length} รายการ)</button>
-        </div>`;
+        html += `<div style="grid-column:1/-1; text-align:center; margin-top:8px;"><button class="btn btn-sm" onclick="loadMoreCatalog()">ดูเพิ่มเติม (${visible.length}/${filtered.length})</button></div>`;
       }
       grid.innerHTML = html;
-      document.getElementById('cartBadgeCount').innerText = Object.values(state.cart).reduce((a, b) => a + b, 0);
     }
 
-    function changeQty(encodedCode, delta) {
-      const code = decodeURIComponent(encodedCode);
+    function addToCart(encCode) {
+      const code = decodeURIComponent(encCode);
       const item = state.catalog.find(x => x.code === code);
-      if (!item) return;
-      const next = Math.max(0, Math.min(item.available, (state.cart[code] || 0) + delta));
-      if (next === 0) delete state.cart[code];
-      else state.cart[code] = next;
-      renderCatalog();
+      if (!item || item.available <= 0) return;
+      state.cart[code] = { qty: 1, checked: true };
+      saveCartLocal(); updateCartBadges(); renderCatalog();
+      showToast(`เพิ่ม "${item.name}" ลงรถเข็นแล้ว 🛒`);
+    }
+
+    function changeCartQty(encCode, delta) {
+      const code = decodeURIComponent(encCode);
+      const item = state.catalog.find(x => x.code === code);
+      if (!item || !state.cart[code]) return;
+      const next = state.cart[code].qty + delta;
+      if (next <= 0) delete state.cart[code];
+      else state.cart[code].qty = Math.min(item.available, next);
+      saveCartLocal(); updateCartBadges(); renderCatalog();
+      if (state.currentView === 'cart') renderCartView();
+    }
+
+    function removeFromCart(encCode) {
+      delete state.cart[decodeURIComponent(encCode)];
+      saveCartLocal(); updateCartBadges(); renderCatalog(); renderCartView();
+    }
+
+    function updateCartBadges() {
+      const totalQty = Object.values(state.cart).reduce((sum, e) => sum + (e.qty || 0), 0);
+      document.getElementById('topCartBadge').innerText = totalQty;
+      document.getElementById('navCartCount').innerText = totalQty;
+      document.getElementById('cartTitleCount').innerText = totalQty;
+    }
+
+    function renderCartView() {
+      const box = document.getElementById('cartGroupsContainer');
+      const codes = Object.keys(state.cart);
+      if (codes.length === 0) {
+        box.innerHTML = `<div class="ed-card" style="text-align:center; padding:40px 20px;">
+          <div style="font-size:2.4rem; margin-bottom:8px;">🛒</div>
+          <div style="font-weight:600; margin-bottom:6px;">รถเข็นพัสดุยังว่างอยู่</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">เลือกพัสดุที่ต้องการยืมจากคลังแล้วกดเพิ่มใส่รถเข็นได้เลย</div>
+          <button class="btn btn-primary" onclick="switchView('shop')">ไปเลือกพัสดุเลย →</button>
+        </div>`;
+        updateStickyBar(); return;
+      }
+      const groups = {};
+      codes.forEach(code => {
+        const item = state.catalog.find(x => x.code === code);
+        if (!item) return;
+        const cat = item.category || 'ทั่วไป';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push({ item, entry: state.cart[code] });
+      });
+      box.innerHTML = Object.entries(groups).map(([cat, rows]) => {
+        const allCatChecked = rows.every(r => r.entry.checked);
+        return `
+          <div class="cart-group">
+            <div class="cart-group-head">
+              <input type="checkbox" class="chk-box" ${allCatChecked ? 'checked' : ''} onchange="toggleCategoryCart('${encodeURIComponent(cat)}', this.checked)" />
+              <span>📦 หมวดหมู่: ${escHtml(cat)}</span>
+            </div>
+            ${rows.map(({ item, entry }) => {
+              const sc = encodeURIComponent(item.code);
+              return `<div class="cart-row">
+                <input type="checkbox" class="chk-box" ${entry.checked ? 'checked' : ''} onchange="toggleItemCart('${sc}', this.checked)" />
+                <div class="cart-item-info">
+                  <div class="cart-item-title">${escHtml(item.name)}</div>
+                  <div class="cart-item-meta mono">${escHtml(item.code)} • คงเหลือ ${item.available} ชิ้น</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                  <div class="qty-stepper">
+                    <button onclick="changeCartQty('${sc}', -1)">−</button><span>${entry.qty}</span>
+                    <button onclick="changeCartQty('${sc}', 1)" ${entry.qty >= item.available ? 'disabled' : ''}>+</button>
+                  </div>
+                  <button class="del-link" onclick="removeFromCart('${sc}')">ลบออก</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+      updateStickyBar();
+    }
+
+    function toggleItemCart(encCode, checked) {
+      const code = decodeURIComponent(encCode);
+      if (state.cart[code]) state.cart[code].checked = checked;
+      saveCartLocal(); renderCartView();
+    }
+    function toggleCategoryCart(encCat, checked) {
+      const cat = decodeURIComponent(encCat);
+      Object.keys(state.cart).forEach(code => {
+        const item = state.catalog.find(x => x.code === code);
+        if (item && (item.category || 'ทั่วไป') === cat) state.cart[code].checked = checked;
+      });
+      saveCartLocal(); renderCartView();
+    }
+    function toggleSelectAllCart(checked) {
+      Object.keys(state.cart).forEach(code => { state.cart[code].checked = checked; });
+      saveCartLocal(); renderCartView();
+    }
+    function getCheckedCartItems() {
+      return Object.entries(state.cart).filter(([, e]) => e.checked && e.qty > 0).map(([code, e]) => {
+        const found = state.catalog.find(x => x.code === code);
+        return { code, name: found ? found.name : code, category: found ? found.category : '', qty: e.qty };
+      });
+    }
+    function updateStickyBar() {
+      const codes = Object.keys(state.cart);
+      const checkedItems = getCheckedCartItems();
+      const totalQty = checkedItems.reduce((s, it) => s + it.qty, 0);
+      document.getElementById('chkSelectAllCart').checked = codes.length > 0 && codes.every(c => state.cart[c].checked);
+      document.getElementById('stickySelectedQty').innerText = totalQty;
+      document.getElementById('stickySelectedTypes').innerText = checkedItems.length + ' รายการ';
+      const btn = document.getElementById('btnProceedCheckout');
+      btn.innerText = `ดำเนินการยืม (${totalQty})`; btn.disabled = totalQty === 0;
+    }
+
+    /* ---- Checkout & บันทึกโปรไฟล์ ---- */
+    function goToCheckout() {
+      const items = getCheckedCartItems();
+      if (items.length === 0) return showAlert('ยังไม่ได้เลือกพัสดุ', 'กรุณาติ๊กเลือกพัสดุในรถเข็นอย่างน้อย 1 รายการครับ');
+      document.getElementById('coItemCount').innerText = items.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('checkoutItemsList').innerHTML = items.map(it => `
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.88rem;">
+          <div><strong>${escHtml(it.name)}</strong> <span class="mono" style="font-size:0.74rem; color:var(--muted);">(${escHtml(it.code)})</span></div>
+          <div style="font-weight:700; color:var(--sage-deep);">x ${it.qty}</div>
+        </div>`).join('');
+      renderCheckoutAddressCard(); switchView('checkout');
+    }
+
+    function syncProfileToForms() {
+      const p = state.profile;
+      const bType = p ? p.borrowerType : 'เด็กอีค่อน';
+      setFormBorrowerType(bType); setProfilePageType(bType);
+      if (p) {
+        document.getElementById('inFullName').value = p.fullName || '';
+        document.getElementById('inStdId').value = p.stdId || '';
+        document.getElementById('inPhone').value = p.phone || '';
+        document.getElementById('inFaculty').value = p.faculty === 'คณะเศรษฐศาสตร์' ? '' : (p.faculty || '');
+        document.getElementById('savedIdCardNotice').classList.toggle('hidden', !p.idCardFileId);
+
+        document.getElementById('pfFullName').value = p.fullName || '';
+        document.getElementById('pfStdId').value = p.stdId || '';
+        document.getElementById('pfPhone').value = p.phone || '';
+        document.getElementById('pfFaculty').value = p.faculty === 'คณะเศรษฐศาสตร์' ? '' : (p.faculty || '');
+        document.getElementById('pfSavedCardRow').classList.toggle('hidden', !p.idCardFileId);
+      }
+    }
+
+    function renderCheckoutAddressCard() {
+      const p = state.profile;
+      const summary = document.getElementById('checkoutAddressSummary');
+      const editor = document.getElementById('checkoutProfileEditor');
+      const toggleBtn = document.getElementById('btnToggleAddrEdit');
+      if (p && p.fullName && p.stdId && p.phone && p.idCardFileId) {
+        summary.innerHTML = `<div class="address-card">
+          <div style="font-size:0.88rem; line-height:1.65;">
+            <div><strong>${escHtml(p.fullName)}</strong> (${escHtml(p.stdId)}) • โทร ${escHtml(p.phone)}</div>
+            <div><span class="${p.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-pink'}">${escHtml(p.borrowerType)}</span>
+            <span style="margin-left:6px; color:var(--muted);">${escHtml(p.faculty)}</span></div>
+            <div style="font-size:0.78rem; color:var(--sage-deep); margin-top:4px;">✅ ใช้รูปบัตรนักศึกษาที่บันทึกไว้แล้ว</div>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="viewSavedProfileCard()">🪪 ดูบัตร</button>
+        </div>`;
+        editor.classList.add('hidden'); toggleBtn.innerText = 'แก้ไข / เปลี่ยนข้อมูล'; toggleBtn.classList.remove('hidden');
+      } else {
+        summary.innerHTML = `<div style="font-size:0.84rem; color:var(--petal-hot); margin-bottom:6px;">ยังไม่ได้บันทึกข้อมูลผู้ยืม กรุณากรอกด้านล่าง (ระบบจะบันทึกไว้ให้ใช้ครั้งหน้าอัตโนมัติ)</div>`;
+        editor.classList.remove('hidden'); toggleBtn.classList.add('hidden');
+      }
+    }
+
+    function toggleCheckoutProfileForm() {
+      const hidden = document.getElementById('checkoutProfileEditor').classList.toggle('hidden');
+      document.getElementById('btnToggleAddrEdit').innerText = hidden ? 'แก้ไข / เปลี่ยนข้อมูล' : 'ซ่อนฟอร์มแก้ไข';
+    }
+    function setFormBorrowerType(type) {
+      state.coBorrowerType = type; const isEcon = type === 'เด็กอีค่อน';
+      document.getElementById('coTypeEcon').className = 'type-opt' + (isEcon ? ' sel-econ' : '');
+      document.getElementById('coTypeOther').className = 'type-opt' + (!isEcon ? ' sel-other' : '');
+      document.getElementById('coFacultyWrap').classList.toggle('hidden', isEcon);
+    }
+    function setProfilePageType(type) {
+      state.pfBorrowerType = type; const isEcon = type === 'เด็กอีค่อน';
+      document.getElementById('pfTypeEcon').className = 'type-opt' + (isEcon ? ' sel-econ' : '');
+      document.getElementById('pfTypeOther').className = 'type-opt' + (!isEcon ? ' sel-other' : '');
+      document.getElementById('pfFacultyWrap').classList.toggle('hidden', isEcon);
+    }
+
+    async function saveProfileStandalone() {
+      const fullName = document.getElementById('pfFullName').value.trim();
+      const stdId = document.getElementById('pfStdId').value.trim();
+      const phone = document.getElementById('pfPhone').value.trim();
+      const faculty = state.pfBorrowerType === 'เด็กอีค่อน' ? 'คณะเศรษฐศาสตร์' : document.getElementById('pfFaculty').value.trim();
+      if (!fullName || !stdId || !phone || !faculty) return showAlert('ข้อมูลไม่ครบ', 'กรุณากรอกข้อมูลผู้ยืมให้ครบทุกช่องครับ');
+      const btn = document.getElementById('btnSaveProfileOnly');
+      btn.disabled = true; btn.innerText = 'กำลังบันทึก...';
+      try {
+        const res = await callApi('saveProfile', { payload: { borrowerType: state.pfBorrowerType, faculty, fullName, stdId, phone, idCardBase64: state.profileCardBase64 } });
+        state.profile = res.profile; state.profileCardBase64 = '';
+        document.getElementById('pfIdCardFile').value = '';
+        document.getElementById('pfIdCardPreview').classList.add('hidden');
+        syncProfileToForms(); showToast('บันทึกข้อมูลผู้ยืมเรียบร้อยแล้ว ✓');
+      } catch (err) { showAlert('บันทึกไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = '💾 บันทึกข้อมูลผู้ยืม'; }
+    }
+
+    function viewSavedProfileCard() {
+      if (state.profile && state.profile.idCardFileId) viewPrivateImg(state.profile.idCardFileId, '', 'บัตรนักศึกษาที่บันทึกไว้');
     }
 
     function previewCompressedImage(input, target) {
@@ -686,22 +916,14 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 1200;
-          const scale = Math.min(1, maxW / img.width);
+          const scale = Math.min(1, 1200 / img.width);
           const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
+          canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          if (target === 'idCard') {
-            state.idCardBase64 = dataUrl;
-            const el = document.getElementById('idCardPreview');
-            el.src = dataUrl; el.classList.remove('hidden');
-          } else {
-            state.returnPhotoBase64 = dataUrl;
-            const el = document.getElementById('returnPhotoPreview');
-            el.src = dataUrl; el.classList.remove('hidden');
-          }
+          if (target === 'idCard') { state.idCardBase64 = dataUrl; const el = document.getElementById('idCardPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
+          else if (target === 'profileCard') { state.profileCardBase64 = dataUrl; const el = document.getElementById('pfIdCardPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
+          else { state.returnPhotoBase64 = dataUrl; const el = document.getElementById('returnPhotoPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
         };
         img.src = e.target.result;
       };
@@ -709,51 +931,44 @@
     }
 
     async function submitBorrowForm() {
-      const items = Object.entries(state.cart).map(([code, qty]) => {
-        const found = state.catalog.find(x => x.code === code);
-        return { code, name: found ? found.name : code, qty };
-      });
-      const fullName = document.getElementById('inFullName').value.trim();
-      const stdId = document.getElementById('inStdId').value.trim();
-      const phone = document.getElementById('inPhone').value.trim();
-      const faculty = state.borrowerType === 'เด็กอีค่อน' ? 'คณะเศรษฐศาสตร์' : document.getElementById('inFaculty').value.trim();
+      const items = getCheckedCartItems();
+      if (items.length === 0) return showAlert('ไม่พบรายการ', 'กรุณาเลือกพัสดุในรถเข็นก่อนครับ');
+      const editorHidden = document.getElementById('checkoutProfileEditor').classList.contains('hidden');
+      const p = state.profile;
+      const borrowerType = editorHidden && p ? p.borrowerType : state.coBorrowerType;
+      const fullName = editorHidden && p ? p.fullName : document.getElementById('inFullName').value.trim();
+      const stdId = editorHidden && p ? p.stdId : document.getElementById('inStdId').value.trim();
+      const phone = editorHidden && p ? p.phone : document.getElementById('inPhone').value.trim();
+      const faculty = editorHidden && p ? p.faculty : (borrowerType === 'เด็กอีค่อน' ? 'คณะเศรษฐศาสตร์' : document.getElementById('inFaculty').value.trim());
+      const existingIdCardFileId = p ? (p.idCardFileId || '') : '';
+      const saveProfile = document.getElementById('chkSaveProfile').checked;
       const purpose = document.getElementById('inPurpose').value.trim();
       const borrowDateISO = document.getElementById('inBorrowDT').value;
       const returnDateISO = document.getElementById('inReturnDT').value;
 
-      if (items.length === 0) return showAlert('ยังไม่ได้เลือกพัสดุ', 'กรุณากด + เลือกพัสดุที่ต้องการยืมอย่างน้อย 1 รายการ');
-      if (!fullName || !stdId || !phone || !faculty || !purpose || !borrowDateISO || !returnDateISO) {
-        return showAlert('กรอกข้อมูลไม่ครบ', 'กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบทุกช่องครับ');
-      }
-      if (new Date(returnDateISO) <= new Date(borrowDateISO)) {
-        return showAlert('วันเวลาไม่ถูกต้อง', 'วันเวลาส่งคืนต้องอยู่หลังวันเวลายืมครับ');
-      }
-      if (!state.idCardBase64) return showAlert('ยังไม่ได้แนบรูปบัตร นศ.', 'กรุณาแนบรูปบัตรนักศึกษาเพื่อยืนยันตัวตน');
+      if (!fullName || !stdId || !phone || !faculty) return showAlert('ข้อมูลผู้ยืมไม่ครบ', 'กรุณากรอกชื่อ รหัสนักศึกษา และเบอร์โทรให้ครบครับ');
+      if (!state.idCardBase64 && !existingIdCardFileId) return showAlert('ยังไม่ได้แนบบัตร นศ.', 'กรุณาแนบรูปบัตรนักศึกษาเพื่อยืนยันตัวตนครับ');
+      if (!purpose || !borrowDateISO || !returnDateISO) return showAlert('ข้อมูลไม่ครบ', 'กรุณากรอกวัตถุประสงค์และวันเวลายืม-คืนให้ครบครับ');
+      if (new Date(returnDateISO) <= new Date(borrowDateISO)) return showAlert('วันเวลาไม่ถูกต้อง', 'วันเวลาส่งคืนต้องอยู่หลังวันเวลายืมครับ');
 
       const btn = document.getElementById('btnSubmitBorrow');
-      btn.disabled = true; btn.innerText = 'กำลังบันทึกคำขอ...';
+      btn.disabled = true; btn.innerText = 'กำลังส่งคำขอ...';
       try {
         const res = await callApi('submitBorrow', {
-          payload: {
-            borrowerType: state.borrowerType, faculty, fullName, stdId, phone,
-            purpose, borrowDateISO, returnDateISO, items, idCardBase64: state.idCardBase64
-          }
+          payload: { borrowerType, faculty, fullName, stdId, phone, purpose, borrowDateISO, returnDateISO, items, idCardBase64: state.idCardBase64, existingIdCardFileId, saveProfile }
         });
-        state.cart = {};
-        state.idCardBase64 = '';
+        items.forEach(it => delete state.cart[it.code]);
+        saveCartLocal(); state.idCardBase64 = '';
         document.getElementById('inPurpose').value = '';
         document.getElementById('inIdCardFile').value = '';
         document.getElementById('idCardPreview').classList.add('hidden');
-        await refreshData();
-        switchTab('status');
-        showAlert('ส่งคำขอเรียบร้อย!', `เลขที่คำขอของคุณคือ ${res.reqId}\nกรุณารอฝ่ายพัสดุตรวจสอบและยืนยัน สามารถเช็กสถานะบนเว็บนี้หรือรอรับอีเมลได้เลยครับ`);
-      } catch (err) {
-        showAlert('ส่งคำขอไม่สำเร็จ', err.message);
-      } finally {
-        btn.disabled = false; btn.innerText = 'ส่งคำขอยืมพัสดุ →';
-      }
+        await refreshData(); switchView('status');
+        showAlert('ส่งคำขอยืมเรียบร้อย!', `เลขที่คำขอ: ${res.reqId}\nรอฝ่ายพัสดุตรวจสอบและยืนยัน สามารถเช็กสถานะบนหน้านี้หรือรอรับแจ้งเตือนทาง CMU Mail ได้เลยครับ`);
+      } catch (err) { showAlert('ส่งคำขอไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = 'ยืนยันส่งคำขอยืมพัสดุ →'; }
     }
 
+    /* ---- ติดตามสถานะ & คืน ---- */
     function statusClass(st) {
       if (st === 'รออนุมัติ') return 'st-pending';
       if (st === 'กำลังยืม') return 'st-active';
@@ -761,114 +976,87 @@
       if (st === 'คืนเรียบร้อย') return 'st-done';
       return 'st-rejected';
     }
-
     function renderMiniStepper(st) {
-      if (st === 'ไม่อนุมัติ') return '<div style="color:#A61B3A; font-size:0.82rem; font-weight:600; margin:8px 0;">คำขอไม่ได้รับการอนุมัติ</div>';
+      if (st === 'ไม่อนุมัติ') return '<div style="color:#A61B3A; font-size:0.8rem; font-weight:600; margin:6px 0;">คำขอไม่ได้รับการอนุมัติ</div>';
       const steps = ['รออนุมัติ', 'กำลังยืม', 'รอตรวจรับคืน', 'คืนเรียบร้อย'];
       const curIdx = steps.indexOf(st);
-      return `<div class="mini-steps">` + steps.map((label, idx) => {
-        const cls = idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '');
-        return `<div class="mini-step ${cls}">${idx + 1}. ${label}</div>`;
-      }).join('') + `</div>`;
+      return `<div class="mini-steps">` + steps.map((lb, idx) =>
+        `<div class="mini-step ${idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '')}">${idx + 1}. ${lb}</div>`
+      ).join('') + `</div>`;
     }
-
     function renderMyRequests() {
       const box = document.getElementById('myRequestsList');
       if (state.myRequests.length === 0) {
-        box.innerHTML = '<div style="text-align:center; padding:28px; color:var(--muted);">ยังไม่มีประวัติการยืมพัสดุ</div>';
-        return;
+        box.innerHTML = '<div style="text-align:center; padding:28px; color:var(--muted);">ยังไม่มีประวัติการยืมพัสดุ</div>'; return;
       }
       box.innerHTML = state.myRequests.map(r => `
         <div class="req-card">
           <div class="req-top">
-            <div>
-              <strong class="mono">${escHtml(r.reqId)}</strong>
-              <span class="tag-pink" style="margin-left:6px;">${escHtml(r.borrowerType)}</span>
-            </div>
+            <div><strong class="mono">${escHtml(r.reqId)}</strong> <span class="tag-pink">${escHtml(r.borrowerType)}</span></div>
             <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
           ${renderMiniStepper(r.status)}
-          <div style="font-size:0.88rem; line-height:1.7;">
+          <div style="font-size:0.86rem; line-height:1.65;">
             <div><strong>รายการ:</strong> ${escHtml(r.itemsSummary)}</div>
             <div><strong>วัตถุประสงค์:</strong> ${escHtml(r.purpose)}</div>
-            <div><strong>กำหนดยืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} ถึง ${fmtDT(r.returnDateISO)}</div>
-            ${r.adminNote ? `<div style="color:var(--muted);"><strong>บันทึกจากฝ่ายพัสดุ:</strong> ${escHtml(r.adminNote)}</div>` : ''}
+            <div><strong>ยืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} → ${fmtDT(r.returnDateISO)}</div>
+            ${r.adminNote ? `<div style="color:var(--muted);"><strong>บันทึกฝ่ายพัสดุ:</strong> ${escHtml(r.adminNote)}</div>` : ''}
             ${r.verifiedBy ? `<div style="color:var(--sage-deep);"><strong>ผู้ตรวจรับคืน:</strong> ${escHtml(r.verifiedBy)}</div>` : ''}
           </div>
-          ${r.status === 'กำลังยืม' ? `
-            <div style="margin-top:14px; text-align:right;">
-              <button class="btn btn-pink btn-sm" onclick="openReturnModal('${escHtml(r.reqId)}')">📸 ถ่ายรูปส่งคืนพัสดุ</button>
-            </div>` : ''}
-        </div>
-      `).join('');
+          ${r.status === 'กำลังยืม' ? `<div style="margin-top:12px; text-align:right;"><button class="btn btn-pink btn-sm" onclick="openReturnModal('${escHtml(r.reqId)}')">📸 ถ่ายรูปส่งคืนพัสดุ</button></div>` : ''}
+        </div>`).join('');
     }
-
     function openReturnModal(reqId) {
-      state.activeReturnReqId = reqId;
-      state.returnPhotoBase64 = '';
+      state.activeReturnReqId = reqId; state.returnPhotoBase64 = '';
       document.getElementById('returnModalReqId').innerText = reqId;
       document.getElementById('inReturnPhoto').value = '';
       document.getElementById('returnPhotoPreview').classList.add('hidden');
       document.getElementById('returnModal').classList.remove('hidden');
     }
-
     async function submitReturnPhoto() {
-      if (!state.returnPhotoBase64) return showAlert('ยังไม่มีรูปถ่าย', 'กรุณาถ่ายหรือเลือกรูปหลักฐานตอนคืนพัสดุก่อนครับ');
+      if (!state.returnPhotoBase64) return showAlert('ยังไม่มีรูปถ่าย', 'กรุณาถ่ายหรือเลือกรูปหลักฐานตอนคืนก่อนครับ');
       const btn = document.getElementById('btnConfirmReturnUpload');
       btn.disabled = true; btn.innerText = 'กำลังอัปโหลด...';
       try {
-        await callApi('submitReturn', {
-          payload: { reqId: state.activeReturnReqId, returnPhotoBase64: state.returnPhotoBase64 }
-        });
-        closeModal('returnModal');
-        await refreshData();
-        showAlert('ส่งหลักฐานการคืนแล้ว!', 'สถานะเปลี่ยนเป็น "รอตรวจรับคืน" เรียบร้อย รอฝ่ายพัสดุกดยืนยันปิดรายการครับ');
-      } catch (err) {
-        showAlert('อัปโหลดไม่สำเร็จ', err.message);
-      } finally {
-        btn.disabled = false; btn.innerText = 'ยืนยันส่งรูปคืน';
-      }
+        await callApi('submitReturn', { payload: { reqId: state.activeReturnReqId, returnPhotoBase64: state.returnPhotoBase64 } });
+        closeModal('returnModal'); await refreshData();
+        showToast('ส่งรูปยืนยันคืนพัสดุแล้ว รอฝ่ายพัสดุตรวจรับครับ');
+      } catch (err) { showAlert('อัปโหลดไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = 'ยืนยันส่งรูปคืน'; }
     }
 
+    /* ---- แอดมินฝ่ายพัสดุ ---- */
+    function switchAdminSub(sub) {
+      document.getElementById('adminSubReqs').classList.toggle('hidden', sub !== 'reqs');
+      document.getElementById('adminSubStaff').classList.toggle('hidden', sub !== 'staff');
+      document.getElementById('subTabAdminReqs').classList.toggle('btn-primary', sub === 'reqs');
+      document.getElementById('subTabAdminStaff').classList.toggle('btn-primary', sub === 'staff');
+    }
     function setAdminFilter(status, btnEl) {
       state.adminFilter = status;
-      document.querySelectorAll('#adminFilterRow .filter-pill').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      renderAdminRequests();
+      document.querySelectorAll('#adminFilterRow .cat-chip').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active'); renderAdminRequests();
     }
-
     function renderAdminRequests() {
       const box = document.getElementById('adminRequestsList');
-      const list = state.adminFilter === 'ทั้งหมด'
-        ? state.adminRequests
-        : state.adminRequests.filter(r => r.status === state.adminFilter);
-
-      if (list.length === 0) {
-        box.innerHTML = '<div style="text-align:center; padding:28px; color:var(--muted);">ไม่มีรายการในสถานะนี้</div>';
-        return;
-      }
-
+      const list = state.adminFilter === 'ทั้งหมด' ? state.adminRequests : state.adminRequests.filter(r => r.status === state.adminFilter);
+      if (list.length === 0) { box.innerHTML = '<div style="text-align:center; padding:26px; color:var(--muted);">ไม่มีคำขอในสถานะนี้</div>'; return; }
       box.innerHTML = list.map(r => `
         <div class="req-card">
           <div class="req-top">
-            <div>
-              <strong class="mono">${escHtml(r.reqId)}</strong>
-              <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-pink' : 'tag-yellow'}" style="margin-left:6px;">
-                ${escHtml(r.borrowerType)} (${escHtml(r.faculty)})
-              </span>
-            </div>
+            <div><strong class="mono">${escHtml(r.reqId)}</strong> <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-yellow'}">${escHtml(r.borrowerType)} (${escHtml(r.faculty)})</span></div>
             <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
-          <div style="font-size:0.86rem; line-height:1.7; margin-bottom:12px;">
+          <div style="font-size:0.84rem; line-height:1.65; margin-bottom:10px;">
             <div><strong>ผู้ยืม:</strong> ${escHtml(r.fullName)} (${escHtml(r.stdId)}) • โทร ${escHtml(r.phone)} • <span class="mono">${escHtml(r.email)}</span></div>
-            <div><strong>รายการพัสดุ:</strong> ${escHtml(r.itemsSummary)}</div>
+            <div><strong>พัสดุ:</strong> ${escHtml(r.itemsSummary)}</div>
             <div><strong>วัตถุประสงค์:</strong> ${escHtml(r.purpose)}</div>
-            <div><strong>ช่วงเวลายืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} → ${fmtDT(r.returnDateISO)}</div>
-            ${r.reminded24h === 'TRUE' ? `<div style="color:var(--sage-deep); font-size:0.78rem;">✓ ส่งเมลเตือนก่อนคืน 24 ชม. แล้ว</div>` : ''}
+            <div><strong>ยืม–คืน:</strong> ${fmtDT(r.borrowDateISO)} → ${fmtDT(r.returnDateISO)}</div>
+            ${r.reminded24h === 'TRUE' ? `<div style="color:var(--sage-deep); font-size:0.76rem;">✓ ส่งเมลเตือนก่อนคืน 24 ชม. แล้ว</div>` : ''}
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-            <button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.idCardFileId)}', '${escHtml(r.reqId)}', 'บัตรนักศึกษา (${escHtml(r.fullName)})')">🪪 ดูบัตร นศ.</button>
-            ${r.returnPhotoId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.returnPhotoId)}', '${escHtml(r.reqId)}', 'รูปหลักฐานตอนคืน (${escHtml(r.reqId)})')">📸 ดูรูปตอนคืน</button>` : ''}
+            <button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.idCardFileId)}', '${escHtml(r.reqId)}', 'บัตร นศ. (${escHtml(r.fullName)})')">🪪 บัตร นศ.</button>
+            ${r.returnPhotoId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.returnPhotoId)}', '${escHtml(r.reqId)}', 'หลักฐานคืน (${escHtml(r.reqId)})')">📸 รูปตอนคืน</button>` : ''}
             ${r.status === 'รออนุมัติ' ? `
               <button class="btn btn-primary btn-sm" onclick="adminDecision('${escHtml(r.reqId)}', 'approve')">✓ อนุมัติ</button>
               <button class="btn btn-sm" style="color:#B42343;" onclick="adminDecision('${escHtml(r.reqId)}', 'reject')">✕ ไม่อนุมัติ</button>
@@ -877,50 +1065,69 @@
               <button class="btn btn-pink btn-sm" onclick="adminDecision('${escHtml(r.reqId)}', 'confirmReturn')">✅ ยืนยันคืนเรียบร้อย</button>
             ` : ''}
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
-
     async function adminDecision(reqId, decision) {
       let reason = '';
       if (decision === 'reject') {
-        reason = prompt('ระบุเหตุผลที่ไม่อนุมัติ (จะส่งแจ้งผู้ยืมทางอีเมล):', 'พัสดุไม่ว่างในช่วงเวลาดังกล่าว');
+        reason = prompt('ระบุเหตุผลที่ไม่อนุมัติ:', 'พัสดุไม่ว่างในช่วงเวลาดังกล่าว');
         if (reason === null) return;
-      } else {
-        const msg = decision === 'approve' ? `ยืนยันอนุมัติคำขอ ${reqId} และส่งเมลแจ้งผู้ยืม?` : `ยืนยันตรวจรับคืนพัสดุ ${reqId} เรียบร้อยแล้ว?`;
-        if (!confirm(msg)) return;
-      }
+      } else if (!confirm(decision === 'approve' ? `ยืนยันอนุมัติคำขอ ${reqId}?` : `ยืนยันตรวจรับคืน ${reqId} เรียบร้อย?`)) return;
       try {
         await callApi('adminUpdateStatus', { payload: { reqId, decision, reason } });
-        await refreshData();
-        showAlert('อัปเดตสำเร็จ', 'บันทึกสถานะและส่งอีเมลแจ้งผู้ยืมเรียบร้อยแล้วครับ');
-      } catch (err) {
-        showAlert('เกิดข้อผิดพลาด', err.message);
-      }
+        await refreshData(); showToast('อัปเดตสถานะและส่งเมลแจ้งผู้ยืมแล้ว ✓');
+      } catch (err) { showAlert('ผิดพลาด', err.message); }
+    }
+    function renderAdminStaffList() {
+      document.getElementById('staffCountDisp').innerText = state.adminList.length;
+      document.getElementById('adminStaffList').innerHTML = state.adminList.map(st => `
+        <div class="staff-row">
+          <div>
+            <strong>${escHtml(st.name)}</strong> <span class="tag-sage">${escHtml(st.role)}</span>
+            <div class="mono" style="font-size:0.78rem; color:var(--muted);">${escHtml(st.email)}</div>
+          </div>
+          <div>${st.isSuper ? `<span class="tag-yellow">ผู้ดูแลหลัก</span>` : `<button class="btn btn-sm" style="color:#B42343;" onclick="removeAdminStaff('${escHtml(st.email)}')">ลบสิทธิ์</button>`}</div>
+        </div>`).join('');
+    }
+    async function addAdminStaff() {
+      const email = document.getElementById('inStaffEmail').value.trim();
+      const name = document.getElementById('inStaffName').value.trim();
+      const role = document.getElementById('inStaffRole').value.trim() || 'ฝ่ายพัสดุ สโมสรฯ';
+      if (!email) return showAlert('ข้อมูลไม่ครบ', 'กรุณากรอกอีเมล @cmu.ac.th ของเพื่อนในฝ่ายพัสดุครับ');
+      const btn = document.getElementById('btnAddStaff');
+      btn.disabled = true; btn.innerText = 'กำลังบันทึก...';
+      try {
+        const res = await callApi('adminAddStaff', { payload: { email, name, role } });
+        state.adminList = res.adminList || [];
+        document.getElementById('inStaffEmail').value = ''; document.getElementById('inStaffName').value = '';
+        renderAdminStaffList(); showToast('เพิ่มสิทธิ์ฝ่ายพัสดุเรียบร้อยแล้ว ✓');
+      } catch (err) { showAlert('เพิ่มไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = '+ เพิ่มเข้าทีมฝ่ายพัสดุ'; }
+    }
+    async function removeAdminStaff(email) {
+      if (!confirm(`ยืนยันลบสิทธิ์แอดมินของ ${email}?`)) return;
+      try {
+        const res = await callApi('adminRemoveStaff', { email });
+        state.adminList = res.adminList || []; renderAdminStaffList(); showToast('ลบสิทธิ์เรียบร้อยแล้ว');
+      } catch (err) { showAlert('ลบไม่สำเร็จ', err.message); }
     }
 
     async function viewPrivateImg(fileId, reqId, title) {
       document.getElementById('imageModalTitle').innerText = title + ' (กำลังโหลด...)';
-      const imgEl = document.getElementById('imageModalImg');
-      imgEl.classList.add('hidden');
+      const imgEl = document.getElementById('imageModalImg'); imgEl.classList.add('hidden');
       document.getElementById('imageModal').classList.remove('hidden');
       try {
         const res = await callApi('getPrivateImage', { fileId, reqId });
         document.getElementById('imageModalTitle').innerText = title;
-        imgEl.src = res.dataUrl;
-        imgEl.classList.remove('hidden');
-      } catch (err) {
-        document.getElementById('imageModalTitle').innerText = 'โหลดรูปไม่สำเร็จ: ' + err.message;
-      }
+        imgEl.src = res.dataUrl; imgEl.classList.remove('hidden');
+      } catch (err) { document.getElementById('imageModalTitle').innerText = 'โหลดรูปไม่สำเร็จ: ' + err.message; }
     }
 
     function fmtDT(iso) {
       if (!iso) return '-';
       const d = new Date(iso);
-      if (isNaN(d.getTime())) return iso;
-      return d.toLocaleString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' น.';
+      return isNaN(d.getTime()) ? iso : d.toLocaleString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' น.';
     }
-
     function showAlert(title, msg) {
       document.getElementById('alertTitle').innerText = title;
       document.getElementById('alertMsg').innerText = msg;
