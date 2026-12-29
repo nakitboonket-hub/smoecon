@@ -11,11 +11,11 @@
     :root {
       --paper: #FAF6F0; --card: #FFFFFF; --sage: #8EA483; --sage-soft: #E8F0E4; --sage-deep: #3C5238;
       --petal: #F3B8CB; --petal-soft: #FDF0F4; --petal-hot: #E05382; --pop-yellow: #FCE762;
-      --ink: #242923; --muted: #6C756A; --border: #DCE2D7;
+      --kbank: #138F2D; --ink: #242923; --muted: #6C756A; --border: #DCE2D7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Prompt', sans-serif; color: var(--ink); min-height: 100vh; padding-bottom: 110px;
+      font-family: 'Prompt', sans-serif; color: var(--ink); min-height: 100vh; padding-bottom: 115px;
       background-color: var(--paper);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(243, 184, 203, 0.32) 0%, transparent 32%),
@@ -30,14 +30,14 @@
     /* Sticky Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 100; padding: 10px 16px;
-      background: rgba(250, 246, 240, 0.92); backdrop-filter: blur(10px);
+      background: rgba(250, 246, 240, 0.94); backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--ink);
     }
     .topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-mini { display: flex; flex-direction: column; cursor: pointer; }
     .brand-mini .b-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .brand-mini h1 { font-size: 1.45rem; line-height: 1.05; color: var(--sage-deep); }
-    .brand-mini h1 span { font-family: 'Prompt', sans-serif; font-style: normal; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-left: 4px; }
+    .brand-mini h1 { font-size: 1.42rem; line-height: 1.05; color: var(--sage-deep); }
+    .brand-mini h1 span { font-family: 'Prompt', sans-serif; font-style: normal; font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-left: 4px; }
 
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
     .cart-icon-btn {
@@ -64,12 +64,13 @@
     .tag-yellow { background: var(--pop-yellow); color: var(--ink); border: 1.5px solid var(--ink); padding: 1px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
     .tag-pink { background: var(--petal-soft); color: var(--petal-hot); border: 1px solid var(--petal); padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
     .tag-sage { background: var(--sage-soft); color: var(--sage-deep); border: 1px solid var(--sage); padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+    .tag-deposit { background: #FFF4D4; color: #9A5B00; border: 1px solid #F1C967; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; display: inline-block; }
 
-    .container { max-width: 1080px; margin: 18px auto 0; padding: 0 16px; }
-    .nav-bar { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; }
+    .container { max-width: 1080px; margin: 16px auto 0; padding: 0 16px; }
+    .nav-bar { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
     .nav-btn {
       white-space: nowrap; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px;
-      padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: 0.86rem; font-weight: 600;
+      padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: 0.85rem; font-weight: 600;
       cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
     }
     .nav-btn.active { background: var(--sage-deep); color: #FFF; box-shadow: 3px 3px 0 var(--petal); }
@@ -77,13 +78,13 @@
 
     .ed-card {
       background: var(--card); border: 1.5px solid var(--ink); border-radius: 22px;
-      padding: 20px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(60, 82, 56, 0.06);
+      padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 10px 26px rgba(60, 82, 56, 0.06);
     }
     .sec-head {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       border-bottom: 1.5px dashed var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
-    .sec-head h3 { font-size: 1.04rem; font-weight: 700; color: var(--sage-deep); }
+    .sec-head h3 { font-size: 1.02rem; font-weight: 700; color: var(--sage-deep); }
 
     .btn {
       border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 18px;
@@ -94,6 +95,7 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--sage-deep); color: #FFF; box-shadow: 3px 3px 0 var(--petal); }
     .btn-pink { background: var(--petal-hot); color: #FFF; box-shadow: 3px 3px 0 var(--pop-yellow); }
+    .btn-kbank { background: var(--kbank); color: #FFF; border-color: var(--ink); }
     .btn-sm { padding: 5px 12px; font-size: 0.78rem; }
     .btn-full { width: 100%; }
 
@@ -105,6 +107,44 @@
     .field { display: flex; flex-direction: column; margin-bottom: 12px; text-align: left; }
     .field label { font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    /* Mode Switcher (Econ vs Outsider) */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mode-card {
+      border: 1.5px solid var(--border); background: var(--paper); border-radius: 16px;
+      padding: 13px 14px; cursor: pointer; text-align: left; transition: 0.18s;
+    }
+    .mode-card h4 { font-size: 0.94rem; margin-bottom: 2px; }
+    .mode-card p { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+    .mode-card.active-econ { border: 2px solid var(--sage-deep); background: var(--sage-soft); box-shadow: 4px 4px 0 var(--sage); }
+    .mode-card.active-other { border: 2px solid var(--petal-hot); background: var(--petal-soft); box-shadow: 4px 4px 0 var(--petal); }
+
+    /* Rules Box */
+    .rules-box {
+      background: #FFFBF0; border: 1.5px dashed #E0B24C; border-radius: 16px;
+      padding: 12px 15px; margin-bottom: 14px;
+    }
+    .rules-toggle {
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      font-weight: 700; font-size: 0.86rem; color: #7C5300;
+    }
+    .rules-content {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E7C97B;
+      font-size: 0.82rem; color: #4F3A0D; line-height: 1.65; white-space: pre-line;
+    }
+
+    /* Deposit Bank Card */
+    .bank-card {
+      background: linear-gradient(135deg, #EFFAF1 0%, #FFFFFF 100%);
+      border: 2px solid var(--kbank); border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .bank-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bank-badge { background: var(--kbank); color: #FFF; padding: 3px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .bank-no-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FFF; border: 1.5px dashed var(--kbank); border-radius: 12px; padding: 10px 14px; margin: 8px 0;
+    }
+    .bank-no { font-size: 1.32rem; font-weight: 700; color: var(--kbank); letter-spacing: 0.06em; }
 
     /* Login */
     .login-box {
@@ -125,13 +165,13 @@
     }
     .cat-chip.active { background: var(--sage-deep); color: #FFF; border-color: var(--ink); }
 
-    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 13px; }
     .prod-card {
       background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
     }
     .prod-card.in-cart { border-color: var(--petal-hot); box-shadow: 4px 4px 0 var(--petal-soft); }
-    .prod-name { font-size: 0.94rem; font-weight: 600; line-height: 1.35; margin: 4px 0 6px; }
+    .prod-name { font-size: 0.93rem; font-weight: 600; line-height: 1.35; margin: 4px 0 6px; }
     .stock-ok { background: var(--sage-soft); color: var(--sage-deep); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
     .stock-zero { background: #FDE2E7; color: #B42343; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
 
@@ -150,7 +190,7 @@
     .chk-box { width: 20px; height: 20px; accent-color: var(--petal-hot); cursor: pointer; flex-shrink: 0; }
     .cart-item-info { flex: 1; min-width: 0; }
     .cart-item-title { font-size: 0.92rem; font-weight: 600; }
-    .cart-item-meta { font-size: 0.75rem; color: var(--muted); }
+    .cart-item-meta { font-size: 0.74rem; color: var(--muted); }
     .del-link { color: #B42343; background: none; border: none; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'Prompt', sans-serif; }
 
     .sticky-bottom {
@@ -169,7 +209,7 @@
     .type-opt.sel-econ { border: 2px solid var(--sage-deep); background: var(--sage-soft); }
     .type-opt.sel-other { border: 2px solid var(--petal-hot); background: var(--petal-soft); }
     .upload-box { border: 2px dashed var(--sage); background: var(--sage-soft); border-radius: 14px; padding: 14px; text-align: center; }
-    .preview-thumb { max-width: 100%; max-height: 170px; border-radius: 10px; margin-top: 8px; border: 1.5px solid var(--ink); }
+    .preview-thumb { max-width: 100%; max-height: 175px; border-radius: 10px; margin-top: 8px; border: 1.5px solid var(--ink); }
 
     /* Status & Admin */
     .req-card { border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px; background: var(--card); margin-bottom: 14px; }
@@ -193,9 +233,9 @@
     }
 
     .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: #FFF; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 500; z-index: 999; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      font-size: 0.85rem; font-weight: 500; z-index: 999; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
     }
     .modal-bg {
       position: fixed; inset: 0; background: rgba(36, 41, 35, 0.55); backdrop-filter: blur(4px);
@@ -207,13 +247,14 @@
     }
     @media (max-width: 640px) {
       .user-pill .u-text, .hide-xs { display: none; }
-      .brand-mini h1 { font-size: 1.25rem; }
+      .brand-mini h1 { font-size: 1.22rem; }
+      .mode-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Topbar + ปุ่มรถเข็นมุมขวาบน -->
+  <!-- Sticky Topbar + รถเข็นมุมขวาบน -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-mini" onclick="if(state.user) switchView('shop')">
@@ -247,7 +288,7 @@
       <span class="tag-sage mono">CMU MAIL VERIFICATION</span>
       <h2 style="margin:10px 0 6px;">เข้าสู่ระบบด้วย CMU Mail</h2>
       <p style="font-size:0.86rem; color:var(--muted); margin-bottom:18px; line-height:1.6;">
-        กรอกอีเมล <strong>@cmu.ac.th</strong> เพื่อรับรหัส OTP 6 หลักทาง Outlook (จำล็อกอินให้ 7 วัน)
+        กรอกอีเมล <strong>@cmu.ac.th</strong> เพื่อรับรหัส OTP 6 หลักทาง Outlook (ระบบจำล็อกอินให้ 7 วัน)
       </p>
 
       <div id="otpStep1">
@@ -286,6 +327,33 @@
 
       <!-- VIEW 1: คลังพัสดุ -->
       <div id="viewShop">
+        <!-- เลือกประเภทผู้ยืมก่อนเลือกของ -->
+        <div class="ed-card" style="padding:15px 18px;">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--sage-deep); margin-bottom:8px;">
+            เลือกรูปแบบผู้ยืมเพื่อแสดงคลังพัสดุที่สามารถยืมได้:
+          </div>
+          <div class="mode-grid">
+            <div id="modeBtnEcon" class="mode-card active-econ" onclick="setShopMode('เด็กอีค่อน')">
+              <h4>🌿 นักศึกษาคณะเศรษฐศาสตร์</h4>
+              <p>เข้าถึงคลังพัสดุสโมสรฯ ทั้งหมดทุกหมวดหมู่</p>
+            </div>
+            <div id="modeBtnOther" class="mode-card" onclick="setShopMode('นอกคณะ')">
+              <h4>🌸 นักศึกษานอกคณะ / อื่นๆ</h4>
+              <p>แสดงเฉพาะ 9 รายการที่เปิดให้คนนอกคณะยืม (เสื่อยาวมีมัดจำ 150 บ./ผืน)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- กล่องข้อปฏิบัติในการยืม-คืน -->
+        <div class="rules-box">
+          <div class="rules-toggle" onclick="document.getElementById('shopRulesBody').classList.toggle('hidden')">
+            <span>📌 ข้อปฏิบัติและเงื่อนไขการยืม-คืนพัสดุ สโมสรฯ (กดเพื่ออ่าน/ซ่อน)</span>
+            <span>▾</span>
+          </div>
+          <div id="shopRulesBody" class="rules-content"></div>
+        </div>
+
+        <!-- ค้นหา + ชิปหมวดหมู่ + การ์ดพัสดุ -->
         <div class="ed-card" style="padding:16px 18px;">
           <input id="searchCatalog" class="input" type="text" placeholder="🔍 ค้นหาชื่อพัสดุ รหัส หรือหมวดหมู่..." oninput="resetCatalogLimit(); renderCatalog();" />
           <div id="catChipsRow" class="cat-scroll"></div>
@@ -295,19 +363,24 @@
 
       <!-- VIEW 2: รถเข็นพัสดุ (Shopee Style) -->
       <div id="viewCart" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h2 style="font-size:1.15rem; color:var(--sage-deep);">🛒 รถเข็นพัสดุ (<span id="cartTitleCount">0</span>)</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.15rem; color:var(--sage-deep); display:inline;">🛒 รถเข็นพัสดุ (<span id="cartTitleCount">0</span>)</h2>
+            <span id="cartModeTag" class="tag-sage" style="margin-left:6px;"></span>
+          </div>
           <button class="btn btn-sm" onclick="switchView('shop')">+ เลือกพัสดุเพิ่ม</button>
         </div>
         <div id="cartGroupsContainer"></div>
       </div>
 
-      <!-- VIEW 3: ยืนยันการยืม (Checkout) -->
+      <!-- VIEW 3: ยืนยันการยืม (Checkout + โอนมัดจำ + สลิป) -->
       <div id="viewCheckout" class="hidden">
-        <div style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <button class="btn btn-sm" onclick="switchView('cart')">← กลับไปหน้ารถเข็น</button>
+          <span id="coModeBadge" class="tag-pink"></span>
         </div>
 
+        <!-- ข้อมูลผู้ยืม (เหมือนที่อยู่จัดส่งใน Shopee) -->
         <div class="ed-card">
           <div class="sec-head">
             <h3>📍 ข้อมูลผู้ยืม</h3>
@@ -316,15 +389,11 @@
           <div id="checkoutAddressSummary"></div>
 
           <div id="checkoutProfileEditor" class="hidden" style="margin-top:14px;">
-            <div class="type-grid">
-              <div id="coTypeEcon" class="type-opt sel-econ" onclick="setFormBorrowerType('เด็กอีค่อน')"><strong>🌿 เด็กอีค่อน (คณะเศรษฐศาสตร์)</strong></div>
-              <div id="coTypeOther" class="type-opt" onclick="setFormBorrowerType('นอกคณะ')"><strong>🌸 นักศึกษานอกคณะ / อื่นๆ</strong></div>
-            </div>
             <div class="form-grid">
               <div class="field"><label>ชื่อ-นามสกุล *</label><input id="inFullName" class="input" type="text" placeholder="เช่น นายณกฤษณ์ บุญเกตุ" /></div>
               <div class="field"><label>รหัสนักศึกษา (9 หลัก) *</label><input id="inStdId" class="input" type="text" maxlength="9" placeholder="เช่น 671610xxx" /></div>
               <div class="field"><label>เบอร์โทรศัพท์ *</label><input id="inPhone" class="input" type="tel" placeholder="เช่น 08x-xxx-xxxx" /></div>
-              <div id="coFacultyWrap" class="field hidden"><label>คณะ / สังกัด *</label><input id="inFaculty" class="input" type="text" placeholder="ระบุคณะหรือหน่วยงาน" /></div>
+              <div id="coFacultyWrap" class="field hidden"><label>คณะ / สังกัด (สำหรับคนนอกคณะ) *</label><input id="inFaculty" class="input" type="text" placeholder="เช่น คณะบริหารธุรกิจ / ชมรม..." /></div>
             </div>
             <div class="field">
               <label>รูปบัตรนักศึกษา (ส่วนตัว ดูได้เฉพาะฝ่ายพัสดุ) *</label>
@@ -337,18 +406,56 @@
                 <img id="idCardPreview" class="preview-thumb hidden" alt="บัตรนักศึกษา" />
               </div>
             </div>
-            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600; cursor:pointer; color:var(--sage-deep);">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600; cursor:pointer; color:var(--sage-deep);">
               <input id="chkSaveProfile" type="checkbox" class="chk-box" checked />
               บันทึกข้อมูลผู้ยืมและบัตร นศ. ไว้ใช้ครั้งถัดไปอัตโนมัติ
             </label>
           </div>
         </div>
 
+        <!-- สรุปรายการพัสดุที่จะยืม -->
         <div class="ed-card">
           <div class="sec-head"><h3>📦 รายการพัสดุที่จะยืม (<span id="coItemCount">0</span> ชิ้น)</h3></div>
           <div id="checkoutItemsList"></div>
         </div>
 
+        <!-- กล่องโอนมัดจำ + แนบสลิป (แสดงอัตโนมัติเมื่อมียอดมัดจำ > 0) -->
+        <div id="depositPaymentCard" class="ed-card hidden">
+          <div class="sec-head">
+            <h3 style="color:var(--kbank);">💸 ชำระค่ามัดจำพัสดุและแนบสลิป</h3>
+            <span class="tag-deposit">ยอดมัดจำรวม <span id="coDepositTotal">0</span> บาท</span>
+          </div>
+          <div class="bank-card">
+            <div class="bank-head">
+              <span id="dispBankName" class="bank-badge">ธนาคารกสิกรไทย (KBANK)</span>
+              <span style="font-size:0.78rem; color:var(--kbank); font-weight:600;">บัญชีสโมสรนักศึกษาคณะเศรษฐศาสตร์</span>
+            </div>
+            <div class="bank-no-row">
+              <div>
+                <div style="font-size:0.72rem; color:var(--muted);">เลขที่บัญชี</div>
+                <div id="dispBankNo" class="bank-no mono">236-1-27470-1</div>
+              </div>
+              <button type="button" class="btn btn-kbank btn-sm" onclick="copyBankAccount()">📋 คัดลอกเลขบัญชี</button>
+            </div>
+            <div style="font-size:0.82rem; line-height:1.55;">
+              <strong>ชื่อบัญชี:</strong> <span id="dispBankHolder">นางสาวกชกร ทองพันชั่ง และนายจิรสิน ยอดเปลี่ยน และนางสาวศศินิภา ผาอาจ</span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
+              * เงินมัดจำจะได้รับคืนเต็มจำนวนเมื่อนำพัสดุมาคืนครบถ้วนในสภาพสมบูรณ์
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>แนบสลิปโอนเงินมัดจำ (จำเป็นสำหรับรายการที่มีมัดจำ) *</label>
+            <div class="upload-box" style="border-color:var(--kbank); background:#F1FAF2;">
+              <input id="inSlipFile" type="file" accept="image/*" onchange="previewCompressedImage(this, 'slip')" />
+              <div style="font-size:0.76rem; color:var(--kbank); margin-top:6px;">แนบรูปสลิปที่เห็นยอดเงินและวันเวลาโอนชัดเจน</div>
+              <img id="slipPreview" class="preview-thumb hidden" alt="สลิปโอนเงินมัดจำ" />
+            </div>
+          </div>
+        </div>
+
+        <!-- วันเวลา วัตถุประสงค์ และยอมรับข้อปฏิบัติ -->
         <div class="ed-card">
           <div class="sec-head"><h3>🗓️ กำหนดเวลายืม-คืน และวัตถุประสงค์</h3></div>
           <div class="field">
@@ -359,7 +466,15 @@
             <div class="field"><label>วันและเวลารับของ (ยืม) *</label><input id="inBorrowDT" class="input" type="datetime-local" /></div>
             <div class="field"><label>วันและเวลาส่งคืน (แจ้งเตือนเมลล่วงหน้า 24 ชม.) *</label><input id="inReturnDT" class="input" type="datetime-local" /></div>
           </div>
-          <div style="text-align:right; margin-top:10px;">
+          <div class="rules-box" style="margin-top:8px;">
+            <div style="font-weight:700; font-size:0.84rem; color:#7C5300; margin-bottom:6px;">📌 ข้อปฏิบัติในการยืม-คืน</div>
+            <div id="coRulesText" style="font-size:0.8rem; color:#4F3A0D; line-height:1.6; white-space:pre-line;"></div>
+            <label style="display:flex; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px dashed #E7C97B; font-size:0.84rem; font-weight:700; cursor:pointer;">
+              <input id="chkAcceptRules" type="checkbox" class="chk-box" />
+              ข้าพเจ้าได้อ่านและยอมรับข้อปฏิบัติการยืม-คืนพัสดุของสโมสรฯ แล้ว
+            </label>
+          </div>
+          <div style="text-align:right; margin-top:12px;">
             <button id="btnSubmitBorrow" class="btn btn-pink" onclick="submitBorrowForm()">ยืนยันส่งคำขอยืมพัสดุ →</button>
           </div>
         </div>
@@ -373,10 +488,10 @@
         </div>
       </div>
 
-      <!-- VIEW 5: จัดการข้อมูลผู้ยืมที่บันทึกไว้ -->
+      <!-- VIEW 5: ข้อมูลผู้ยืมที่บันทึกไว้ -->
       <div id="viewProfile" class="hidden">
         <div class="ed-card">
-          <div class="sec-head"><h3>👤 ข้อมูลผู้ยืมที่บันทึกไว้ (ใช้กรอกอัตโนมัติทุกครั้งที่ยืม)</h3></div>
+          <div class="sec-head"><h3>👤 ข้อมูลผู้ยืมที่บันทึกไว้ (กรอกอัตโนมัติทุกครั้งที่ยืม)</h3></div>
           <div class="type-grid">
             <div id="pfTypeEcon" class="type-opt sel-econ" onclick="setProfilePageType('เด็กอีค่อน')"><strong>🌿 เด็กอีค่อน (คณะเศรษฐศาสตร์)</strong></div>
             <div id="pfTypeOther" class="type-opt" onclick="setProfilePageType('นอกคณะ')"><strong>🌸 นักศึกษานอกคณะ / อื่นๆ</strong></div>
@@ -410,9 +525,11 @@
           <div class="sec-head"><h3>🛠️ แผงจัดการฝ่ายพัสดุ สโมสรนักศึกษาคณะเศรษฐศาสตร์</h3></div>
           <div class="subtabs">
             <button id="subTabAdminReqs" class="btn btn-sm btn-primary" onclick="switchAdminSub('reqs')">📋 คำขอยืม-คืนทั้งหมด</button>
-            <button id="subTabAdminStaff" class="btn btn-sm" onclick="switchAdminSub('staff')">👥 จัดการทีมฝ่ายพัสดุ (<span id="staffCountDisp">0</span>)</button>
+            <button id="subTabAdminStaff" class="btn btn-sm" onclick="switchAdminSub('staff')">👥 ทีมฝ่ายพัสดุ (<span id="staffCountDisp">0</span>)</button>
+            <button id="subTabAdminSettings" class="btn btn-sm" onclick="switchAdminSub('settings')">⚙️ บัญชีโอน & ข้อปฏิบัติ</button>
           </div>
 
+          <!-- Sub 1: คำขอยืม-คืน -->
           <div id="adminSubReqs">
             <div class="cat-scroll" id="adminFilterRow" style="padding-top:0;">
               <button class="cat-chip active" onclick="setAdminFilter('ทั้งหมด', this)">ทั้งหมด</button>
@@ -424,6 +541,7 @@
             <div id="adminRequestsList"></div>
           </div>
 
+          <!-- Sub 2: จัดการทีมฝ่ายพัสดุ -->
           <div id="adminSubStaff" class="hidden">
             <div style="background:var(--petal-soft); border:1.5px dashed var(--petal-hot); border-radius:16px; padding:14px; margin-bottom:16px;">
               <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px; color:var(--petal-hot);">+ เพิ่มสิทธิ์ฝ่ายพัสดุ / กรรมการสโมสรฯ</div>
@@ -438,12 +556,31 @@
             </div>
             <div id="adminStaffList"></div>
           </div>
+
+          <!-- Sub 3: แก้ไขบัญชีสโมสรฯ และข้อปฏิบัติ -->
+          <div id="adminSubSettings" class="hidden">
+            <div class="form-grid">
+              <div class="field"><label>ชื่อธนาคาร</label><input id="setBankName" class="input" type="text" /></div>
+              <div class="field"><label>เลขที่บัญชี</label><input id="setBankNo" class="input mono" type="text" /></div>
+            </div>
+            <div class="field"><label>ชื่อบัญชี</label><input id="setBankHolder" class="input" type="text" /></div>
+            <div class="field">
+              <label>ข้อความ "ข้อปฏิบัติในการยืม-คืน" (ขึ้นบรรทัดใหม่ได้ตามต้องการ)</label>
+              <textarea id="setRulesText" class="input" rows="6"></textarea>
+            </div>
+            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">
+              * หากต้องการแก้รายการ/จำนวน/ค่ามัดจำของคนนอกคณะ สามารถแก้เพิ่มในแท็บ <strong>"รายการคนนอกยืมได้"</strong> ใน Google Sheets ได้เลยครับ
+            </div>
+            <div style="text-align:right;">
+              <button id="btnSaveSettings" class="btn btn-primary" onclick="saveAdminSettings()">💾 บันทึกการตั้งค่า & ข้อปฏิบัติ</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- แถบล่างของหน้ารถเข็น -->
+  <!-- Sticky Bottom Bar ของหน้ารถเข็น -->
   <div id="cartStickyBar" class="sticky-bottom hidden">
     <div class="sticky-bottom-inner">
       <label style="display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem; cursor:pointer;">
@@ -451,9 +588,9 @@
         ทั้งหมด
       </label>
       <div style="display:flex; align-items:center; gap:12px;">
-        <div style="text-align:right; font-size:0.82rem; line-height:1.2;">
+        <div style="text-align:right; font-size:0.82rem; line-height:1.25;">
           <div>เลือกแล้ว <strong id="stickySelectedQty" style="color:var(--petal-hot);">0</strong> ชิ้น</div>
-          <div style="color:var(--muted); font-size:0.72rem;" id="stickySelectedTypes">0 รายการ</div>
+          <div id="stickyDepositText" style="color:var(--muted); font-size:0.74rem;">ไม่มีค่ามัดจำ</div>
         </div>
         <button id="btnProceedCheckout" class="btn btn-pink" onclick="goToCheckout()">ดำเนินการยืม (0)</button>
       </div>
@@ -478,7 +615,7 @@
     </div>
   </div>
 
-  <!-- Modal ดูรูปส่วนตัว -->
+  <!-- Modal ดูรูปส่วนตัว (บัตร นศ. / สลิป / รูปตอนคืน) -->
   <div id="imageModal" class="modal-bg hidden" onclick="closeModal('imageModal')">
     <div class="modal-box" onclick="event.stopPropagation()" style="text-align:center;">
       <h3 id="imageModalTitle" style="margin-bottom:10px; font-size:1rem;">กำลังโหลด...</h3>
@@ -506,10 +643,18 @@
     let state = {
       sessionToken: localStorage.getItem('smo_session_token') || '',
       pendingEmail: '', user: null, isAdmin: false, profile: null,
-      catalog: [], cart: {}, myRequests: [], adminRequests: [], adminList: [],
-      adminFilter: 'ทั้งหมด', currentView: 'shop',
-      coBorrowerType: 'เด็กอีค่อน', pfBorrowerType: 'เด็กอีค่อน',
-      idCardBase64: '', profileCardBase64: '', returnPhotoBase64: '', activeReturnReqId: ''
+      settings: {
+        bankName: 'ธนาคารกสิกรไทย (KBANK)',
+        bankAccountNo: '2361274701',
+        bankAccountName: 'นางสาวกชกร ทองพันชั่ง และนายจิรสิน ยอดเปลี่ยน และนางสาวศศินิภา ผาอาจ',
+        rulesText: ''
+      },
+      shopMode: 'เด็กอีค่อน',
+      econCatalog: [], outsiderCatalog: [],
+      carts: { 'เด็กอีค่อน': {}, 'นอกคณะ': {} },
+      myRequests: [], adminRequests: [], adminList: [],
+      adminFilter: 'ทั้งหมด', currentView: 'shop', pfBorrowerType: 'เด็กอีค่อน',
+      idCardBase64: '', profileCardBase64: '', slipBase64: '', returnPhotoBase64: '', activeReturnReqId: ''
     };
 
     window.addEventListener('load', () => {
@@ -523,11 +668,34 @@
       const box = document.getElementById('toastBox');
       box.innerText = msg; box.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 2200);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
     }
-    function cartStorageKey() { return 'smo_cart_' + (state.user ? state.user.email : 'guest'); }
-    function saveCartLocal() { try { localStorage.setItem(cartStorageKey(), JSON.stringify(state.cart)); } catch (e) {} }
-    function loadCartLocal() { try { state.cart = JSON.parse(localStorage.getItem(cartStorageKey()) || '{}'); } catch (e) { state.cart = {}; } }
+    function getActiveCatalog() {
+      return state.shopMode === 'นอกคณะ' ? state.outsiderCatalog : state.econCatalog;
+    }
+    function getActiveCart() {
+      if (!state.carts[state.shopMode]) state.carts[state.shopMode] = {};
+      return state.carts[state.shopMode];
+    }
+    function cartStorageKey() { return 'smo_carts_v2_' + (state.user ? state.user.email : 'guest'); }
+    function saveCartLocal() { try { localStorage.setItem(cartStorageKey(), JSON.stringify(state.carts)); } catch (e) {} }
+    function loadCartLocal() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(cartStorageKey()) || '{}');
+        state.carts = { 'เด็กอีค่อน': parsed['เด็กอีค่อน'] || {}, 'นอกคณะ': parsed['นอกคณะ'] || {} };
+      } catch (e) { state.carts = { 'เด็กอีค่อน': {}, 'นอกคณะ': {} }; }
+    }
+
+    function normalizeSettings(raw) {
+      const s = raw || {};
+      const bName = (s.bankName && s.bankName.indexOf('กรุณาระบุ') === -1) ? s.bankName : 'ธนาคารกสิกรไทย (KBANK)';
+      return {
+        bankName: bName,
+        bankAccountNo: s.bankAccountNo || '2361274701',
+        bankAccountName: s.bankAccountName || 'นางสาวกชกร ทองพันชั่ง และนายจิรสิน ยอดเปลี่ยน และนางสาวศศินิภา ผาอาจ',
+        rulesText: s.rulesText || ''
+      };
+    }
 
     async function callApi(action, extra = {}) {
       const res = await fetch(GAS_API_URL, {
@@ -540,6 +708,7 @@
       return data;
     }
 
+    /* ---- ล็อกอิน CMU Mail OTP ---- */
     async function requestOtp(isResend = false) {
       const raw = isResend ? state.pendingEmail : document.getElementById('inLoginEmail').value;
       const email = String(raw || '').replace(/[\s\u200B-\u200D\uFEFF\u00A0]/g, '').toLowerCase();
@@ -584,15 +753,29 @@
     async function refreshData(silentFail = false) {
       try {
         const res = await callApi('init');
-        state.user = res.user; state.isAdmin = res.isAdmin; state.profile = res.profile || null;
-        state.catalog = res.catalog || []; state.myRequests = res.myRequests || [];
-        state.adminRequests = res.adminRequests || []; state.adminList = res.adminList || [];
+        const firstLoad = !state.user;
+        state.user = res.user; state.isAdmin = res.isAdmin;
+        state.profile = res.profile || null;
+        state.settings = normalizeSettings(res.settings);
+        state.econCatalog = res.econCatalog || [];
+        state.outsiderCatalog = res.outsiderCatalog || [];
+        state.myRequests = res.myRequests || [];
+        state.adminRequests = res.adminRequests || [];
+        state.adminList = res.adminList || [];
+
+        if (firstLoad && state.profile && state.profile.borrowerType) {
+          state.shopMode = state.profile.borrowerType === 'นอกคณะ' ? 'นอกคณะ' : 'เด็กอีค่อน';
+        }
 
         loadCartLocal();
-        Object.keys(state.cart).forEach(code => {
-          const found = state.catalog.find(x => x.code === code);
-          if (!found || found.available <= 0) delete state.cart[code];
-          else if (state.cart[code].qty > found.available) state.cart[code].qty = found.available;
+        // ตรวจสอบสต็อกในรถเข็นทั้ง 2 โหมด
+        [['เด็กอีค่อน', state.econCatalog], ['นอกคณะ', state.outsiderCatalog]].forEach(([m, cat]) => {
+          const c = state.carts[m] || {};
+          Object.keys(c).forEach(k => {
+            const found = cat.find(x => x.itemKey === k);
+            if (!found || found.available <= 0) delete c[k];
+            else if (c[k].qty > found.available) c[k].qty = found.available;
+          });
         });
         saveCartLocal();
 
@@ -608,6 +791,8 @@
         if (res.isAdmin) roleBadge.innerText = '🛠️ ' + (res.user.role || 'ฝ่ายพัสดุ');
         document.getElementById('navAdmin').classList.toggle('hidden', !res.isAdmin);
 
+        applySettingsToUI();
+        updateShopModeUI();
         syncProfileToForms();
         renderCategoryChips();
         renderCatalog();
@@ -621,6 +806,36 @@
         document.getElementById('appView').classList.add('hidden');
         document.getElementById('topbarRight').classList.add('hidden');
         if (!silentFail) showAlert('เข้าสู่ระบบไม่สำเร็จ', err.message);
+      }
+    }
+
+    function applySettingsToUI() {
+      const s = state.settings;
+      document.getElementById('shopRulesBody').innerText = s.rulesText;
+      document.getElementById('coRulesText').innerText = s.rulesText;
+      document.getElementById('dispBankName').innerText = s.bankName;
+      document.getElementById('dispBankNo').innerText = formatBankNo(s.bankAccountNo);
+      document.getElementById('dispBankHolder').innerText = s.bankAccountName;
+
+      document.getElementById('setBankName').value = s.bankName;
+      document.getElementById('setBankNo').value = s.bankAccountNo;
+      document.getElementById('setBankHolder').value = s.bankAccountName;
+      document.getElementById('setRulesText').value = s.rulesText;
+    }
+
+    function formatBankNo(raw) {
+      const d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 10) return `${d.slice(0,3)}-${d.slice(3,4)}-${d.slice(4,9)}-${d.slice(9)}`;
+      return raw || '';
+    }
+
+    async function copyBankAccount() {
+      const clean = String(state.settings.bankAccountNo || '2361274701').replace(/\D/g, '');
+      try {
+        await navigator.clipboard.writeText(clean);
+        showToast(`คัดลอกเลขบัญชี ${clean} แล้ว ✓`);
+      } catch (e) {
+        prompt('คัดลอกเลขบัญชีด้านล่างนี้:', clean);
       }
     }
 
@@ -640,13 +855,33 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ---- คลังพัสดุ & รถเข็น ---- */
+    /* ---- สลับโหมดคลังพัสดุ (เด็กอีค่อน vs คนนอกคณะ) ---- */
+    function setShopMode(mode) {
+      state.shopMode = mode;
+      activeCategory = 'ALL';
+      resetCatalogLimit();
+      updateShopModeUI();
+      renderCategoryChips();
+      renderCatalog();
+      updateCartBadges();
+      showToast(mode === 'นอกคณะ' ? 'สลับเป็นรายการสำหรับคนนอกคณะ (9 รายการ)' : 'สลับเป็นคลังพัสดุนักศึกษาคณะเศรษฐศาสตร์');
+    }
+
+    function updateShopModeUI() {
+      const isEcon = state.shopMode === 'เด็กอีค่อน';
+      document.getElementById('modeBtnEcon').className = 'mode-card' + (isEcon ? ' active-econ' : '');
+      document.getElementById('modeBtnOther').className = 'mode-card' + (!isEcon ? ' active-other' : '');
+      document.getElementById('coFacultyWrap').classList.toggle('hidden', isEcon);
+    }
+
+    /* ---- แสดงคลังพัสดุ & รถเข็น ---- */
     function resetCatalogLimit() { catalogLimit = 40; }
     function loadMoreCatalog() { catalogLimit += 40; renderCatalog(); }
 
     function renderCategoryChips() {
-      const cats = [...new Set(state.catalog.map(it => it.category).filter(Boolean))];
-      const allBtn = `<button class="cat-chip ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">ทั้งหมด (${state.catalog.length})</button>`;
+      const catList = getActiveCatalog();
+      const cats = [...new Set(catList.map(it => it.category).filter(Boolean))];
+      const allBtn = `<button class="cat-chip ${activeCategory === 'ALL' ? 'active' : ''}" onclick="selectCategory('ALL')">ทั้งหมด (${catList.length})</button>`;
       document.getElementById('catChipsRow').innerHTML = allBtn + cats.map(c =>
         `<button class="cat-chip ${activeCategory === c ? 'active' : ''}" onclick="selectCategory('${encodeURIComponent(c)}')">${escHtml(c)}</button>`
       ).join('');
@@ -658,8 +893,10 @@
     }
 
     function renderCatalog() {
+      const catList = getActiveCatalog();
+      const cart = getActiveCart();
       const q = (document.getElementById('searchCatalog').value || '').toLowerCase().trim();
-      const filtered = state.catalog.filter(it =>
+      const filtered = catList.filter(it =>
         (activeCategory === 'ALL' || it.category === activeCategory) &&
         (!q || it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.code.toLowerCase().includes(q))
       );
@@ -670,18 +907,19 @@
       }
       const visible = filtered.slice(0, catalogLimit);
       let html = visible.map(it => {
-        const qty = state.cart[it.code] ? state.cart[it.code].qty : 0;
-        const safeCode = encodeURIComponent(it.code);
+        const qty = cart[it.itemKey] ? cart[it.itemKey].qty : 0;
+        const safeKey = encodeURIComponent(it.itemKey);
+        const depositTag = it.deposit > 0 ? `<div style="margin-top:5px;"><span class="tag-deposit">💸 มัดจำ ${it.deposit} บ./ชิ้น</span></div>` : '';
         const noteHtml = (it.note && it.note !== '-') ? `<div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">หมายเหตุ: ${escHtml(it.note)}</div>` : '';
         const actionHtml = it.available <= 0
-          ? `<button class="btn btn-sm btn-full" disabled>ถูกยืมหมดชั่วคราว</button>`
+          ? `<button class="btn btn-sm btn-full" disabled>${it.total === 0 ? 'ชำรุด / งดให้ยืม' : 'ถูกยืมหมดชั่วคราว'}</button>`
           : (qty === 0
-            ? `<button class="btn btn-primary btn-sm btn-full" onclick="addToCart('${safeCode}')">+ ใส่รถเข็น</button>`
+            ? `<button class="btn btn-primary btn-sm btn-full" onclick="addToCart('${safeKey}')">+ ใส่รถเข็น</button>`
             : `<div style="display:flex; justify-content:space-between; align-items:center;">
                  <span style="font-size:0.76rem; color:var(--petal-hot); font-weight:600;">อยู่ในรถเข็นแล้ว</span>
                  <div class="qty-stepper">
-                   <button onclick="changeCartQty('${safeCode}', -1)">−</button><span>${qty}</span>
-                   <button onclick="changeCartQty('${safeCode}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
+                   <button onclick="changeCartQty('${safeKey}', -1)">−</button><span>${qty}</span>
+                   <button onclick="changeCartQty('${safeKey}', 1)" ${qty >= it.available ? 'disabled' : ''}>+</button>
                  </div>
                </div>`);
         return `
@@ -690,53 +928,62 @@
               <div style="font-size:0.7rem; color:var(--sage-deep); font-weight:600;" class="mono">${escHtml(it.category)} • ${escHtml(it.code)}</div>
               <div class="prod-name">${escHtml(it.name)}</div>
               <span class="${it.available > 0 ? 'stock-ok' : 'stock-zero'}">ว่าง ${it.available} / ${it.total}</span>
+              ${depositTag}
               ${noteHtml}
             </div>
             <div>${actionHtml}</div>
           </div>`;
       }).join('');
+
       if (filtered.length > visible.length) {
         html += `<div style="grid-column:1/-1; text-align:center; margin-top:8px;"><button class="btn btn-sm" onclick="loadMoreCatalog()">ดูเพิ่มเติม (${visible.length}/${filtered.length})</button></div>`;
       }
       grid.innerHTML = html;
     }
 
-    function addToCart(encCode) {
-      const code = decodeURIComponent(encCode);
-      const item = state.catalog.find(x => x.code === code);
+    function addToCart(encKey) {
+      const key = decodeURIComponent(encKey);
+      const item = getActiveCatalog().find(x => x.itemKey === key);
       if (!item || item.available <= 0) return;
-      state.cart[code] = { qty: 1, checked: true };
+      getActiveCart()[key] = { qty: 1, checked: true };
       saveCartLocal(); updateCartBadges(); renderCatalog();
       showToast(`เพิ่ม "${item.name}" ลงรถเข็นแล้ว 🛒`);
     }
 
-    function changeCartQty(encCode, delta) {
-      const code = decodeURIComponent(encCode);
-      const item = state.catalog.find(x => x.code === code);
-      if (!item || !state.cart[code]) return;
-      const next = state.cart[code].qty + delta;
-      if (next <= 0) delete state.cart[code];
-      else state.cart[code].qty = Math.min(item.available, next);
+    function changeCartQty(encKey, delta) {
+      const key = decodeURIComponent(encKey);
+      const item = getActiveCatalog().find(x => x.itemKey === key);
+      const cart = getActiveCart();
+      if (!item || !cart[key]) return;
+      const next = cart[key].qty + delta;
+      if (next <= 0) delete cart[key];
+      else cart[key].qty = Math.min(item.available, next);
       saveCartLocal(); updateCartBadges(); renderCatalog();
       if (state.currentView === 'cart') renderCartView();
     }
 
-    function removeFromCart(encCode) {
-      delete state.cart[decodeURIComponent(encCode)];
+    function removeFromCart(encKey) {
+      delete getActiveCart()[decodeURIComponent(encKey)];
       saveCartLocal(); updateCartBadges(); renderCatalog(); renderCartView();
     }
 
     function updateCartBadges() {
-      const totalQty = Object.values(state.cart).reduce((sum, e) => sum + (e.qty || 0), 0);
+      const totalQty = Object.values(getActiveCart()).reduce((sum, e) => sum + (e.qty || 0), 0);
       document.getElementById('topCartBadge').innerText = totalQty;
       document.getElementById('navCartCount').innerText = totalQty;
       document.getElementById('cartTitleCount').innerText = totalQty;
     }
 
     function renderCartView() {
+      const cart = getActiveCart();
+      const catList = getActiveCatalog();
       const box = document.getElementById('cartGroupsContainer');
-      const codes = Object.keys(state.cart);
-      if (codes.length === 0) {
+      const modeTag = document.getElementById('cartModeTag');
+      modeTag.innerText = state.shopMode === 'นอกคณะ' ? '🌸 โหมดคนนอกคณะ' : '🌿 โหมดเด็กอีค่อน';
+      modeTag.className = state.shopMode === 'นอกคณะ' ? 'tag-pink' : 'tag-sage';
+
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
         box.innerHTML = `<div class="ed-card" style="text-align:center; padding:40px 20px;">
           <div style="font-size:2.4rem; margin-bottom:8px;">🛒</div>
           <div style="font-weight:600; margin-bottom:6px;">รถเข็นพัสดุยังว่างอยู่</div>
@@ -745,14 +992,16 @@
         </div>`;
         updateStickyBar(); return;
       }
+
       const groups = {};
-      codes.forEach(code => {
-        const item = state.catalog.find(x => x.code === code);
+      keys.forEach(key => {
+        const item = catList.find(x => x.itemKey === key);
         if (!item) return;
         const cat = item.category || 'ทั่วไป';
         if (!groups[cat]) groups[cat] = [];
-        groups[cat].push({ item, entry: state.cart[code] });
+        groups[cat].push({ item, entry: cart[key] });
       });
+
       box.innerHTML = Object.entries(groups).map(([cat, rows]) => {
         const allCatChecked = rows.every(r => r.entry.checked);
         return `
@@ -762,19 +1011,21 @@
               <span>📦 หมวดหมู่: ${escHtml(cat)}</span>
             </div>
             ${rows.map(({ item, entry }) => {
-              const sc = encodeURIComponent(item.code);
+              const sk = encodeURIComponent(item.itemKey);
+              const depLine = item.deposit > 0 ? `<div style="margin-top:3px;"><span class="tag-deposit">มัดจำ ${item.deposit * entry.qty} บาท (${item.deposit} บ./ชิ้น)</span></div>` : '';
               return `<div class="cart-row">
-                <input type="checkbox" class="chk-box" ${entry.checked ? 'checked' : ''} onchange="toggleItemCart('${sc}', this.checked)" />
+                <input type="checkbox" class="chk-box" ${entry.checked ? 'checked' : ''} onchange="toggleItemCart('${sk}', this.checked)" />
                 <div class="cart-item-info">
                   <div class="cart-item-title">${escHtml(item.name)}</div>
                   <div class="cart-item-meta mono">${escHtml(item.code)} • คงเหลือ ${item.available} ชิ้น</div>
+                  ${depLine}
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
                   <div class="qty-stepper">
-                    <button onclick="changeCartQty('${sc}', -1)">−</button><span>${entry.qty}</span>
-                    <button onclick="changeCartQty('${sc}', 1)" ${entry.qty >= item.available ? 'disabled' : ''}>+</button>
+                    <button onclick="changeCartQty('${sk}', -1)">−</button><span>${entry.qty}</span>
+                    <button onclick="changeCartQty('${sk}', 1)" ${entry.qty >= item.available ? 'disabled' : ''}>+</button>
                   </div>
-                  <button class="del-link" onclick="removeFromCart('${sc}')">ลบออก</button>
+                  <button class="del-link" onclick="removeFromCart('${sk}')">ลบออก</button>
                 </div>
               </div>`;
             }).join('')}
@@ -783,57 +1034,93 @@
       updateStickyBar();
     }
 
-    function toggleItemCart(encCode, checked) {
-      const code = decodeURIComponent(encCode);
-      if (state.cart[code]) state.cart[code].checked = checked;
+    function toggleItemCart(encKey, checked) {
+      const cart = getActiveCart();
+      const key = decodeURIComponent(encKey);
+      if (cart[key]) cart[key].checked = checked;
       saveCartLocal(); renderCartView();
     }
     function toggleCategoryCart(encCat, checked) {
       const cat = decodeURIComponent(encCat);
-      Object.keys(state.cart).forEach(code => {
-        const item = state.catalog.find(x => x.code === code);
-        if (item && (item.category || 'ทั่วไป') === cat) state.cart[code].checked = checked;
+      const cart = getActiveCart();
+      const catList = getActiveCatalog();
+      Object.keys(cart).forEach(key => {
+        const item = catList.find(x => x.itemKey === key);
+        if (item && (item.category || 'ทั่วไป') === cat) cart[key].checked = checked;
       });
       saveCartLocal(); renderCartView();
     }
     function toggleSelectAllCart(checked) {
-      Object.keys(state.cart).forEach(code => { state.cart[code].checked = checked; });
+      const cart = getActiveCart();
+      Object.keys(cart).forEach(key => { cart[key].checked = checked; });
       saveCartLocal(); renderCartView();
     }
     function getCheckedCartItems() {
-      return Object.entries(state.cart).filter(([, e]) => e.checked && e.qty > 0).map(([code, e]) => {
-        const found = state.catalog.find(x => x.code === code);
-        return { code, name: found ? found.name : code, category: found ? found.category : '', qty: e.qty };
+      const cart = getActiveCart();
+      const catList = getActiveCatalog();
+      return Object.entries(cart).filter(([, e]) => e.checked && e.qty > 0).map(([key, e]) => {
+        const found = catList.find(x => x.itemKey === key);
+        return {
+          itemKey: key,
+          code: found ? found.code : key,
+          name: found ? found.name : key,
+          deposit: found ? (found.deposit || 0) : 0,
+          qty: e.qty
+        };
       });
     }
     function updateStickyBar() {
-      const codes = Object.keys(state.cart);
+      const cart = getActiveCart();
+      const keys = Object.keys(cart);
       const checkedItems = getCheckedCartItems();
       const totalQty = checkedItems.reduce((s, it) => s + it.qty, 0);
-      document.getElementById('chkSelectAllCart').checked = codes.length > 0 && codes.every(c => state.cart[c].checked);
+      const totalDeposit = checkedItems.reduce((s, it) => s + (it.deposit * it.qty), 0);
+      document.getElementById('chkSelectAllCart').checked = keys.length > 0 && keys.every(k => cart[k].checked);
       document.getElementById('stickySelectedQty').innerText = totalQty;
-      document.getElementById('stickySelectedTypes').innerText = checkedItems.length + ' รายการ';
+      document.getElementById('stickyDepositText').innerHTML = totalDeposit > 0
+        ? `<strong style="color:#9A5B00;">มัดจำรวม ${totalDeposit} บาท</strong>`
+        : `${checkedItems.length} รายการ (ไม่มีมัดจำ)`;
       const btn = document.getElementById('btnProceedCheckout');
       btn.innerText = `ดำเนินการยืม (${totalQty})`; btn.disabled = totalQty === 0;
     }
 
-    /* ---- Checkout & บันทึกโปรไฟล์ ---- */
+    /* ---- Checkout + โอนมัดจำ + สลิป ---- */
     function goToCheckout() {
       const items = getCheckedCartItems();
       if (items.length === 0) return showAlert('ยังไม่ได้เลือกพัสดุ', 'กรุณาติ๊กเลือกพัสดุในรถเข็นอย่างน้อย 1 รายการครับ');
-      document.getElementById('coItemCount').innerText = items.reduce((s, x) => s + x.qty, 0);
+
+      const totalQty = items.reduce((s, x) => s + x.qty, 0);
+      const totalDeposit = items.reduce((s, x) => s + (x.deposit * x.qty), 0);
+
+      document.getElementById('coModeBadge').innerText = state.shopMode === 'นอกคณะ' ? '🌸 ผู้ยืมนอกคณะ' : '🌿 นักศึกษาคณะเศรษฐศาสตร์';
+      document.getElementById('coModeBadge').className = state.shopMode === 'นอกคณะ' ? 'tag-pink' : 'tag-sage';
+      document.getElementById('coFacultyWrap').classList.toggle('hidden', state.shopMode === 'เด็กอีค่อน');
+      document.getElementById('coItemCount').innerText = totalQty;
+
       document.getElementById('checkoutItemsList').innerHTML = items.map(it => `
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.88rem;">
-          <div><strong>${escHtml(it.name)}</strong> <span class="mono" style="font-size:0.74rem; color:var(--muted);">(${escHtml(it.code)})</span></div>
-          <div style="font-weight:700; color:var(--sage-deep);">x ${it.qty}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.88rem; gap:8px;">
+          <div>
+            <strong>${escHtml(it.name)}</strong>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">(${escHtml(it.code)})</span>
+            ${it.deposit > 0 ? `<div style="font-size:0.74rem; color:#9A5B00;">มัดจำ ${it.deposit} บ. × ${it.qty} = ${it.deposit * it.qty} บาท</div>` : ''}
+          </div>
+          <div style="font-weight:700; color:var(--sage-deep); white-space:nowrap;">x ${it.qty}</div>
         </div>`).join('');
-      renderCheckoutAddressCard(); switchView('checkout');
+
+      document.getElementById('coDepositTotal').innerText = totalDeposit.toLocaleString('th-TH');
+      document.getElementById('depositPaymentCard').classList.toggle('hidden', totalDeposit <= 0);
+      state.slipBase64 = '';
+      document.getElementById('inSlipFile').value = '';
+      document.getElementById('slipPreview').classList.add('hidden');
+      document.getElementById('chkAcceptRules').checked = false;
+
+      renderCheckoutAddressCard();
+      switchView('checkout');
     }
 
     function syncProfileToForms() {
       const p = state.profile;
-      const bType = p ? p.borrowerType : 'เด็กอีค่อน';
-      setFormBorrowerType(bType); setProfilePageType(bType);
+      setProfilePageType(p ? p.borrowerType : 'เด็กอีค่อน');
       if (p) {
         document.getElementById('inFullName').value = p.fullName || '';
         document.getElementById('inStdId').value = p.stdId || '';
@@ -854,19 +1141,22 @@
       const summary = document.getElementById('checkoutAddressSummary');
       const editor = document.getElementById('checkoutProfileEditor');
       const toggleBtn = document.getElementById('btnToggleAddrEdit');
-      if (p && p.fullName && p.stdId && p.phone && p.idCardFileId) {
+      const needsFaculty = state.shopMode === 'นอกคณะ' && (!p || !p.faculty || p.faculty === 'คณะเศรษฐศาสตร์');
+
+      if (p && p.fullName && p.stdId && p.phone && p.idCardFileId && !needsFaculty) {
+        const facShow = state.shopMode === 'เด็กอีค่อน' ? 'คณะเศรษฐศาสตร์' : p.faculty;
         summary.innerHTML = `<div class="address-card">
           <div style="font-size:0.88rem; line-height:1.65;">
             <div><strong>${escHtml(p.fullName)}</strong> (${escHtml(p.stdId)}) • โทร ${escHtml(p.phone)}</div>
-            <div><span class="${p.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-pink'}">${escHtml(p.borrowerType)}</span>
-            <span style="margin-left:6px; color:var(--muted);">${escHtml(p.faculty)}</span></div>
+            <div><span class="${state.shopMode === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-pink'}">${escHtml(state.shopMode)}</span>
+            <span style="margin-left:6px; color:var(--muted);">${escHtml(facShow)}</span></div>
             <div style="font-size:0.78rem; color:var(--sage-deep); margin-top:4px;">✅ ใช้รูปบัตรนักศึกษาที่บันทึกไว้แล้ว</div>
           </div>
           <button type="button" class="btn btn-sm" onclick="viewSavedProfileCard()">🪪 ดูบัตร</button>
         </div>`;
         editor.classList.add('hidden'); toggleBtn.innerText = 'แก้ไข / เปลี่ยนข้อมูล'; toggleBtn.classList.remove('hidden');
       } else {
-        summary.innerHTML = `<div style="font-size:0.84rem; color:var(--petal-hot); margin-bottom:6px;">ยังไม่ได้บันทึกข้อมูลผู้ยืม กรุณากรอกด้านล่าง (ระบบจะบันทึกไว้ให้ใช้ครั้งหน้าอัตโนมัติ)</div>`;
+        summary.innerHTML = `<div style="font-size:0.84rem; color:var(--petal-hot); margin-bottom:6px;">กรุณากรอกข้อมูลผู้ยืมให้ครบ (ระบบจะบันทึกไว้ให้ใช้ครั้งหน้าอัตโนมัติ)</div>`;
         editor.classList.remove('hidden'); toggleBtn.classList.add('hidden');
       }
     }
@@ -875,12 +1165,7 @@
       const hidden = document.getElementById('checkoutProfileEditor').classList.toggle('hidden');
       document.getElementById('btnToggleAddrEdit').innerText = hidden ? 'แก้ไข / เปลี่ยนข้อมูล' : 'ซ่อนฟอร์มแก้ไข';
     }
-    function setFormBorrowerType(type) {
-      state.coBorrowerType = type; const isEcon = type === 'เด็กอีค่อน';
-      document.getElementById('coTypeEcon').className = 'type-opt' + (isEcon ? ' sel-econ' : '');
-      document.getElementById('coTypeOther').className = 'type-opt' + (!isEcon ? ' sel-other' : '');
-      document.getElementById('coFacultyWrap').classList.toggle('hidden', isEcon);
-    }
+
     function setProfilePageType(type) {
       state.pfBorrowerType = type; const isEcon = type === 'เด็กอีค่อน';
       document.getElementById('pfTypeEcon').className = 'type-opt' + (isEcon ? ' sel-econ' : '');
@@ -923,6 +1208,7 @@
           const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
           if (target === 'idCard') { state.idCardBase64 = dataUrl; const el = document.getElementById('idCardPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
           else if (target === 'profileCard') { state.profileCardBase64 = dataUrl; const el = document.getElementById('pfIdCardPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
+          else if (target === 'slip') { state.slipBase64 = dataUrl; const el = document.getElementById('slipPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
           else { state.returnPhotoBase64 = dataUrl; const el = document.getElementById('returnPhotoPreview'); el.src = dataUrl; el.classList.remove('hidden'); }
         };
         img.src = e.target.result;
@@ -933,37 +1219,53 @@
     async function submitBorrowForm() {
       const items = getCheckedCartItems();
       if (items.length === 0) return showAlert('ไม่พบรายการ', 'กรุณาเลือกพัสดุในรถเข็นก่อนครับ');
+
+      const totalDeposit = items.reduce((s, it) => s + (it.deposit * it.qty), 0);
       const editorHidden = document.getElementById('checkoutProfileEditor').classList.contains('hidden');
       const p = state.profile;
-      const borrowerType = editorHidden && p ? p.borrowerType : state.coBorrowerType;
+      const borrowerType = state.shopMode;
       const fullName = editorHidden && p ? p.fullName : document.getElementById('inFullName').value.trim();
       const stdId = editorHidden && p ? p.stdId : document.getElementById('inStdId').value.trim();
       const phone = editorHidden && p ? p.phone : document.getElementById('inPhone').value.trim();
-      const faculty = editorHidden && p ? p.faculty : (borrowerType === 'เด็กอีค่อน' ? 'คณะเศรษฐศาสตร์' : document.getElementById('inFaculty').value.trim());
+      const faculty = borrowerType === 'เด็กอีค่อน'
+        ? 'คณะเศรษฐศาสตร์'
+        : (editorHidden && p ? p.faculty : document.getElementById('inFaculty').value.trim());
       const existingIdCardFileId = p ? (p.idCardFileId || '') : '';
       const saveProfile = document.getElementById('chkSaveProfile').checked;
       const purpose = document.getElementById('inPurpose').value.trim();
       const borrowDateISO = document.getElementById('inBorrowDT').value;
       const returnDateISO = document.getElementById('inReturnDT').value;
 
-      if (!fullName || !stdId || !phone || !faculty) return showAlert('ข้อมูลผู้ยืมไม่ครบ', 'กรุณากรอกชื่อ รหัสนักศึกษา และเบอร์โทรให้ครบครับ');
+      if (!fullName || !stdId || !phone || !faculty) return showAlert('ข้อมูลผู้ยืมไม่ครบ', 'กรุณากรอกชื่อ รหัสนักศึกษา เบอร์โทร และคณะ/สังกัดให้ครบครับ');
       if (!state.idCardBase64 && !existingIdCardFileId) return showAlert('ยังไม่ได้แนบบัตร นศ.', 'กรุณาแนบรูปบัตรนักศึกษาเพื่อยืนยันตัวตนครับ');
+      if (totalDeposit > 0 && !state.slipBase64) return showAlert('ยังไม่ได้แนบสลิปมัดจำ', `รายการนี้มีค่ามัดจำ ${totalDeposit} บาท กรุณาโอนเงินเข้าบัญชีสโมสรฯ และแนบสลิปก่อนส่งคำขอครับ`);
       if (!purpose || !borrowDateISO || !returnDateISO) return showAlert('ข้อมูลไม่ครบ', 'กรุณากรอกวัตถุประสงค์และวันเวลายืม-คืนให้ครบครับ');
       if (new Date(returnDateISO) <= new Date(borrowDateISO)) return showAlert('วันเวลาไม่ถูกต้อง', 'วันเวลาส่งคืนต้องอยู่หลังวันเวลายืมครับ');
+      if (!document.getElementById('chkAcceptRules').checked) return showAlert('กรุณายอมรับข้อปฏิบัติ', 'กรุณาติ๊กยอมรับข้อปฏิบัติในการยืม-คืนพัสดุก่อนส่งคำขอครับ');
 
       const btn = document.getElementById('btnSubmitBorrow');
       btn.disabled = true; btn.innerText = 'กำลังส่งคำขอ...';
       try {
         const res = await callApi('submitBorrow', {
-          payload: { borrowerType, faculty, fullName, stdId, phone, purpose, borrowDateISO, returnDateISO, items, idCardBase64: state.idCardBase64, existingIdCardFileId, saveProfile }
+          payload: {
+            borrowerType, faculty, fullName, stdId, phone, purpose,
+            borrowDateISO, returnDateISO, items,
+            idCardBase64: state.idCardBase64, existingIdCardFileId,
+            slipBase64: state.slipBase64, saveProfile
+          }
         });
-        items.forEach(it => delete state.cart[it.code]);
-        saveCartLocal(); state.idCardBase64 = '';
+        const cart = getActiveCart();
+        items.forEach(it => delete cart[it.itemKey]);
+        saveCartLocal();
+        state.idCardBase64 = ''; state.slipBase64 = '';
         document.getElementById('inPurpose').value = '';
         document.getElementById('inIdCardFile').value = '';
         document.getElementById('idCardPreview').classList.add('hidden');
+        document.getElementById('inSlipFile').value = '';
+        document.getElementById('slipPreview').classList.add('hidden');
+
         await refreshData(); switchView('status');
-        showAlert('ส่งคำขอยืมเรียบร้อย!', `เลขที่คำขอ: ${res.reqId}\nรอฝ่ายพัสดุตรวจสอบและยืนยัน สามารถเช็กสถานะบนหน้านี้หรือรอรับแจ้งเตือนทาง CMU Mail ได้เลยครับ`);
+        showAlert('ส่งคำขอยืมเรียบร้อย!', `เลขที่คำขอ: ${res.reqId}${res.totalDeposit > 0 ? '\nยอดมัดจำที่แนบสลิป: ' + res.totalDeposit + ' บาท' : ''}\nรอฝ่ายพัสดุตรวจสอบและยืนยัน สามารถเช็กสถานะบนหน้านี้หรือรอรับแจ้งเตือนทาง CMU Mail ได้เลยครับ`);
       } catch (err) { showAlert('ส่งคำขอไม่สำเร็จ', err.message); }
       finally { btn.disabled = false; btn.innerText = 'ยืนยันส่งคำขอยืมพัสดุ →'; }
     }
@@ -992,7 +1294,11 @@
       box.innerHTML = state.myRequests.map(r => `
         <div class="req-card">
           <div class="req-top">
-            <div><strong class="mono">${escHtml(r.reqId)}</strong> <span class="tag-pink">${escHtml(r.borrowerType)}</span></div>
+            <div>
+              <strong class="mono">${escHtml(r.reqId)}</strong>
+              <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-pink'}">${escHtml(r.borrowerType)}</span>
+              ${r.depositAmount > 0 ? `<span class="tag-deposit">มัดจำ ${r.depositAmount} บ.</span>` : ''}
+            </div>
             <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
           ${renderMiniStepper(r.status)}
@@ -1003,7 +1309,10 @@
             ${r.adminNote ? `<div style="color:var(--muted);"><strong>บันทึกฝ่ายพัสดุ:</strong> ${escHtml(r.adminNote)}</div>` : ''}
             ${r.verifiedBy ? `<div style="color:var(--sage-deep);"><strong>ผู้ตรวจรับคืน:</strong> ${escHtml(r.verifiedBy)}</div>` : ''}
           </div>
-          ${r.status === 'กำลังยืม' ? `<div style="margin-top:12px; text-align:right;"><button class="btn btn-pink btn-sm" onclick="openReturnModal('${escHtml(r.reqId)}')">📸 ถ่ายรูปส่งคืนพัสดุ</button></div>` : ''}
+          <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+            ${r.slipFileId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.slipFileId)}', '${escHtml(r.reqId)}', 'สลิปมัดจำ (${escHtml(r.reqId)})')">🧾 ดูสลิปมัดจำ</button>` : ''}
+            ${r.status === 'กำลังยืม' ? `<button class="btn btn-pink btn-sm" onclick="openReturnModal('${escHtml(r.reqId)}')">📸 ถ่ายรูปส่งคืนพัสดุ</button>` : ''}
+          </div>
         </div>`).join('');
     }
     function openReturnModal(reqId) {
@@ -1027,10 +1336,10 @@
 
     /* ---- แอดมินฝ่ายพัสดุ ---- */
     function switchAdminSub(sub) {
-      document.getElementById('adminSubReqs').classList.toggle('hidden', sub !== 'reqs');
-      document.getElementById('adminSubStaff').classList.toggle('hidden', sub !== 'staff');
-      document.getElementById('subTabAdminReqs').classList.toggle('btn-primary', sub === 'reqs');
-      document.getElementById('subTabAdminStaff').classList.toggle('btn-primary', sub === 'staff');
+      ['reqs', 'staff', 'settings'].forEach(s => {
+        document.getElementById('adminSub' + cap(s)).classList.toggle('hidden', s !== sub);
+        document.getElementById('subTabAdmin' + cap(s)).classList.toggle('btn-primary', s === sub);
+      });
     }
     function setAdminFilter(status, btnEl) {
       state.adminFilter = status;
@@ -1044,7 +1353,11 @@
       box.innerHTML = list.map(r => `
         <div class="req-card">
           <div class="req-top">
-            <div><strong class="mono">${escHtml(r.reqId)}</strong> <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-yellow'}">${escHtml(r.borrowerType)} (${escHtml(r.faculty)})</span></div>
+            <div>
+              <strong class="mono">${escHtml(r.reqId)}</strong>
+              <span class="${r.borrowerType === 'เด็กอีค่อน' ? 'tag-sage' : 'tag-yellow'}">${escHtml(r.borrowerType)} (${escHtml(r.faculty)})</span>
+              ${r.depositAmount > 0 ? `<span class="tag-deposit">💸 มัดจำ ${r.depositAmount} บ.</span>` : ''}
+            </div>
             <span class="status-badge ${statusClass(r.status)}">${escHtml(r.status)}</span>
           </div>
           <div style="font-size:0.84rem; line-height:1.65; margin-bottom:10px;">
@@ -1056,6 +1369,7 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
             <button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.idCardFileId)}', '${escHtml(r.reqId)}', 'บัตร นศ. (${escHtml(r.fullName)})')">🪪 บัตร นศ.</button>
+            ${r.slipFileId ? `<button class="btn btn-kbank btn-sm" onclick="viewPrivateImg('${escHtml(r.slipFileId)}', '${escHtml(r.reqId)}', 'สลิปมัดจำ ${r.depositAmount} บาท (${escHtml(r.reqId)})')">🧾 ดูสลิปมัดจำ</button>` : ''}
             ${r.returnPhotoId ? `<button class="btn btn-sm" onclick="viewPrivateImg('${escHtml(r.returnPhotoId)}', '${escHtml(r.reqId)}', 'หลักฐานคืน (${escHtml(r.reqId)})')">📸 รูปตอนคืน</button>` : ''}
             ${r.status === 'รออนุมัติ' ? `
               <button class="btn btn-primary btn-sm" onclick="adminDecision('${escHtml(r.reqId)}', 'approve')">✓ อนุมัติ</button>
@@ -1110,6 +1424,24 @@
         const res = await callApi('adminRemoveStaff', { email });
         state.adminList = res.adminList || []; renderAdminStaffList(); showToast('ลบสิทธิ์เรียบร้อยแล้ว');
       } catch (err) { showAlert('ลบไม่สำเร็จ', err.message); }
+    }
+    async function saveAdminSettings() {
+      const btn = document.getElementById('btnSaveSettings');
+      btn.disabled = true; btn.innerText = 'กำลังบันทึก...';
+      try {
+        const res = await callApi('adminSaveSettings', {
+          payload: {
+            bankName: document.getElementById('setBankName').value.trim(),
+            bankAccountNo: document.getElementById('setBankNo').value.trim(),
+            bankAccountName: document.getElementById('setBankHolder').value.trim(),
+            rulesText: document.getElementById('setRulesText').value.trim()
+          }
+        });
+        state.settings = normalizeSettings(res.settings);
+        applySettingsToUI();
+        showToast('บันทึกบัญชีและข้อปฏิบัติเรียบร้อยแล้ว ✓');
+      } catch (err) { showAlert('บันทึกไม่สำเร็จ', err.message); }
+      finally { btn.disabled = false; btn.innerText = '💾 บันทึกการตั้งค่า & ข้อปฏิบัติ'; }
     }
 
     async function viewPrivateImg(fileId, reqId, title) {
